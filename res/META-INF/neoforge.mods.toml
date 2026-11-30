@@ -19,7 +19,7 @@ Source of this port: https://github.com/Big-Jls/rebongo
 [[dependencies.bongo]]
 modId = "neoforge"
 type = "required"
-versionRange = "[26.1.2,)"
+versionRange = "[26.1.2.120,)"
 ordering = "NONE"
 side = "BOTH"
 

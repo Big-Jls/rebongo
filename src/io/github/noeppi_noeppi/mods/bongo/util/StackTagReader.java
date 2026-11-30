@@ -14,16 +14,17 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.DataResult;
 import com.mojang.serialization.JsonOps;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import java.util.Optional;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.NbtOps;
 import net.minecraft.resources.Identifier;
+import net.minecraft.util.ExtraCodecs;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 
 public class StackTagReader {
-   public static final Codec<ItemStack> SAFE_ITEM_STACK = ItemStack.OPTIONAL_CODEC;
 
    /**
     * 26.1.2 的 {@link ItemStack#CODEC} 走 {@link Item#CODEC_WITH_BOUND_COMPONENTS}，
@@ -54,8 +55,11 @@ public class StackTagReader {
 
    public static final Codec<ItemStack> DIRECT_STACK_CODEC = RecordCodecBuilder.create(instance -> instance.group(
       ITEM_HOLDER_CODEC.fieldOf("id").forGetter(stack -> stack.getItem().builtInRegistryHolder()),
-      Codec.INT.optionalFieldOf("count", 1).forGetter(ItemStack::getCount)
+      ExtraCodecs.intRange(1, 99).optionalFieldOf("count", 1).forGetter(ItemStack::getCount)
    ).apply(instance, StackTagReader::createStack));
+
+   public static final Codec<ItemStack> SAFE_ITEM_STACK = ExtraCodecs.optionalEmptyMap(DIRECT_STACK_CODEC)
+      .xmap(opt -> opt.orElse(ItemStack.EMPTY), stack -> stack.isEmpty() ? Optional.empty() : Optional.of(stack));
 
    public static ItemStack fromNBT(CompoundTag nbt) {
       return ItemStack.CODEC.parse(NbtOps.INSTANCE, nbt).result().orElse(ItemStack.EMPTY);

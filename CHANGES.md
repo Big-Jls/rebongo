@@ -13,13 +13,16 @@
 - Potion tasks use `MobEffect#isInstantenous` (26.1.2 spelling).
 - Item task codec resolves `Holder.Reference` from `BuiltInRegistries.ITEM`
   instead of `ItemStack.CODEC`: 26.1.2's item stack codec uses
-  `Item.CODEC_WITH_BOUND_COMPONENTS`, which rejects plain-JSON task ids.
+  `Item.CODEC_WITH_BOUND_COMPONENTS`, which rejects plain-JSON task ids. The
+  same id-based codec is now used for equipment settings.
+- Fixed `pvp.json`: `equipment.inventory` was a single object but the codec
+  expects a list.
 
 ### Removed
 
 - Removed 26.2-only task entries (sulfur/cinnabar blocks, sulfur caves,
-  sulfur cube, sulfur spike, potent sulfur and music disc "Bounce"):
-  10 in `easy`, 20 in `normal`, 20 in `hard`.
+  sulfur cube, sulfur spike, potent sulfur, music disc "Bounce" and the
+  `husbandry/uh_oh` advancement): 10 in `easy`, 21 in `normal`, 21 in `hard`.
 
 ### Notes
 
