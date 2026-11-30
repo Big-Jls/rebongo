@@ -11,14 +11,51 @@ package io.github.noeppi_noeppi.mods.bongo.util;
 
 import com.google.gson.JsonObject;
 import com.mojang.serialization.Codec;
+import com.mojang.serialization.DataResult;
 import com.mojang.serialization.JsonOps;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
+import net.minecraft.core.Holder;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.NbtOps;
+import net.minecraft.resources.Identifier;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 
 public class StackTagReader {
    public static final Codec<ItemStack> SAFE_ITEM_STACK = ItemStack.OPTIONAL_CODEC;
-   public static final Codec<ItemStack> DIRECT_STACK_CODEC = ItemStack.CODEC;
+
+   /**
+    * 26.1.2 的 {@link ItemStack#CODEC} 走 {@link Item#CODEC_WITH_BOUND_COMPONENTS}，
+    * 在 JSON（非 RegistryOps）下会拿到未绑定组件的 Holder.Direct 并拒绝所有物品。
+    * 任务定义只使用 id（可能带 count），这里直接查物品注册表拿 Holder.Reference 构造。
+    */
+   private static final Codec<Holder.Reference<Item>> ITEM_HOLDER_CODEC = Identifier.CODEC.flatXmap(
+      id -> {
+         var holder = BuiltInRegistries.ITEM.get(id);
+         if (holder.isEmpty()) {
+            io.github.noeppi_noeppi.mods.bongo.BingoMod.logger.error("Unknown item id in bingo task: {}", id);
+         }
+         return holder.<DataResult<Holder.Reference<Item>>>map(DataResult::success)
+            .orElseGet(() -> DataResult.error(() -> "Unknown item: " + id));
+      },
+      holder -> DataResult.success(BuiltInRegistries.ITEM.getKey(holder.value()))
+   );
+
+   private static ItemStack createStack(Holder.Reference<Item> holder, int count) {
+      try {
+         return new ItemStack(holder, count);
+      } catch (RuntimeException e) {
+         io.github.noeppi_noeppi.mods.bongo.BingoMod.logger.error("Failed to create item stack {} x{}: {}",
+            BuiltInRegistries.ITEM.getKey(holder.value()), count, e.toString());
+         throw e;
+      }
+   }
+
+   public static final Codec<ItemStack> DIRECT_STACK_CODEC = RecordCodecBuilder.create(instance -> instance.group(
+      ITEM_HOLDER_CODEC.fieldOf("id").forGetter(stack -> stack.getItem().builtInRegistryHolder()),
+      Codec.INT.optionalFieldOf("count", 1).forGetter(ItemStack::getCount)
+   ).apply(instance, StackTagReader::createStack));
 
    public static ItemStack fromNBT(CompoundTag nbt) {
       return ItemStack.CODEC.parse(NbtOps.INSTANCE, nbt).result().orElse(ItemStack.EMPTY);

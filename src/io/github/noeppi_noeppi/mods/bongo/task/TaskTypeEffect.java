@@ -48,7 +48,7 @@ public class TaskTypeEffect extends RegistryTaskType<MobEffect> {
    @Override
    public Stream<MobEffect> listElements(MinecraftServer server, @Nullable ServerPlayer player) {
       return player == null
-         ? BuiltInRegistries.MOB_EFFECT.stream().filter(effect -> !effect.isInstantaneous())
+         ? BuiltInRegistries.MOB_EFFECT.stream().filter(effect -> !effect.isInstantenous())
          : player.getActiveEffects().stream().map(instance -> (MobEffect)instance.getEffect().value());
    }
 

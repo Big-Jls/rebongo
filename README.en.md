@@ -1,4 +1,4 @@
-# ReBongo — Unofficial NeoForge 26.2 Port of Bongo
+# ReBongo — Unofficial NeoForge 26.1.2 Port of Bongo
 
 > **Upstream projects**
 > - Bongo — <https://github.com/noeppi-noeppi/Bongo>
@@ -15,7 +15,7 @@
 
 Bongo is a multiplayer Bingo minigame: players form teams and complete tasks on a Bingo card (collect items, finish advancements, kill entities, visit biomes, ...). The first team to complete 5 tasks in a row, a column, or a diagonal wins.
 
-This repository ports the Forge / Minecraft 1.20.1-era Bongo code base to **Minecraft 26.2 / NeoForge**, keeping the upstream mod id and namespaces:
+This repository ports the Forge / Minecraft 1.20.1-era Bongo code base to **Minecraft 26.1.2 / NeoForge**, keeping the upstream mod id and namespaces:
 
 - `modId = bongo`
 - resource namespaces `assets/bongo`, `data/bongo`
@@ -25,17 +25,17 @@ This repository ports the Forge / Minecraft 1.20.1-era Bongo code base to **Mine
 
 | Dependency | Version |
 |---|---|
-| Minecraft | 26.2 |
-| NeoForge | 26.2.0.93 or newer |
+| Minecraft | 26.1.2 |
+| NeoForge | 26.1.2.120 or newer |
 | Java | 25 |
-| LibX | **26.2-8.0.0** (official release, required; install on both client and server) |
+| LibX | **26.1.2-7.0.6** (official release, required; install on both client and server) |
 
-Use the official LibX release (CurseForge file ID 9409485). This repository does not bundle or redistribute LibX.
+Use the official LibX release (CurseForge file ID 9437198). This repository does not bundle or redistribute LibX.
 
 ## Installation
 
-1. Install NeoForge 26.2.0.93+.
-2. Put `ReBongo-26.2-1.0.0-port.13.jar` and `LibX-26.2-8.0.0.jar` into `mods`.
+1. Install NeoForge 26.1.2.120+.
+2. Put `ReBongo-26.1.2-1.0.0-port.1.jar` and `LibX-26.1.2-7.0.6.jar` into `mods`.
    > Since `26.2-1.0.0-port.6` the artifact is named `ReBongo-<version>.jar`. Remove old `Bingo-*.jar` files when upgrading, otherwise the same `modId = bongo` will be loaded twice.
 3. Install on both client and server.
 4. In game, an operator runs `/bingo create <tasks_id> <settings_id>` to create a game.
@@ -61,20 +61,22 @@ The default key **Y** expands the whole Bingo card; its size and position can be
 
 ## Differences from upstream
 
-- Fully ported to Minecraft 26.2 / NeoForge 26.2.0.93; API changes are documented in [CHANGES.md](CHANGES.md).
+- Fully ported to Minecraft 26.1.2 / NeoForge 26.1.2.120; API changes are documented in [CHANGES.md](CHANGES.md).
+- The `normal` / `hard` task sets contain `bongo.enchantment` tasks provided by HexBingo; with ReBongo alone only `easy` loads completely.
 - Added `TraderSpawnPatch` so wandering traders can spawn during short rounds.
 - Upstream optional integrations (Curios, MineMention, SkyblockBuilder, Waila, JEI bookmark plugin) and `CrownRenderer` are not included in this port.
 - **World saves are not compatible**: the mod id and SavedData identifiers are back to `bongo`, so Bingo state from test worlds that used another id will not be read. Start a new world or run `/bingo create` again.
 
 ## Building
 
-Requires JDK 25 and a NeoForge 26.2.0.93 client/server installation. Example:
+Requires JDK 25 and a NeoForge 26.1.2.120 client/server installation. Example:
 
 ```powershell
-.\build.ps1 -Version 26.2-1.0.0-port.13 `
+.\build.ps1 -Version 26.1.2-1.0.0-port.1 `
   -MinecraftDir "D:\minecraft\.minecraft" `
-  -NeoForgeVersion "26.2-NeoForge_26.2.0.93" `
-  -LibXJar "D:\minecraft\.minecraft\mods\LibX-26.2-8.0.0.jar"
+  -NeoForgeVersion "26.1.2" `
+  -NeoForgeFullVersion "26.1.2.120" `
+  -LibXJar "D:\minecraft\.minecraft\mods\LibX-26.1.2-7.0.6.jar"
 ```
 
 The script compiles `src/` and packages `res/` plus `LICENSE` / `NOTICE` / `THIRD-PARTY-NOTICES.md` into `dist/ReBongo-<version>.jar`.

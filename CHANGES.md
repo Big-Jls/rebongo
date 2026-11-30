@@ -1,5 +1,31 @@
 # Changelog
 
+## 26.1.2-1.0.0-port.1 — 2026-11-30
+
+### Changed
+
+- Back-ported the 26.2 port to Minecraft 26.1.2 / NeoForge 26.1.2.120 /
+  LibX 26.1.2-7.0.6.
+- Team colors use `ChatFormatting` again (`PlayerTeam#setColor(ChatFormatting)`).
+- Entity icons use `EntityType#create(Level, EntitySpawnReason)`; 26.1.2 has no
+  `ignoreChecks` overload, so hostile icons can fall back to a spawner in
+  peaceful worlds.
+- Potion tasks use `MobEffect#isInstantenous` (26.1.2 spelling).
+- Item task codec resolves `Holder.Reference` from `BuiltInRegistries.ITEM`
+  instead of `ItemStack.CODEC`: 26.1.2's item stack codec uses
+  `Item.CODEC_WITH_BOUND_COMPONENTS`, which rejects plain-JSON task ids.
+
+### Removed
+
+- Removed 26.2-only task entries (sulfur/cinnabar blocks, sulfur caves,
+  sulfur cube, sulfur spike, potent sulfur and music disc "Bounce"):
+  10 in `easy`, 20 in `normal`, 20 in `hard`.
+
+### Notes
+
+- `normal` / `hard` still contain `bongo.enchantment` tasks, a task type
+  registered by HexBingo; without HexBingo only `easy` loads completely.
+
 ## 26.2-1.0.0-port.13 — 2026-11-18
 
 ### Fixed

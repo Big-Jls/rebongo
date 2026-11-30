@@ -15,7 +15,6 @@ import javax.annotation.Nullable;
 import net.minecraft.client.Minecraft;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntitySpawnReason;
-import net.minecraft.world.entity.EntitySpawnRequest;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.level.Level;
@@ -42,9 +41,9 @@ public class RenderEntityCache {
 
       T entity;
       try {
-         // ignoreChecks: the difficulty / feature-flag check in EntityType#create would return null
-         // for hostile mobs in peaceful worlds, which made their bingo icons fall back to a spawner.
-         entity = type.create(level, new EntitySpawnRequest(EntitySpawnReason.EVENT, true));
+         // 26.1.2 has no ignoreChecks parameter; hostile mobs may still fall back to a spawner
+         // icon when the difficulty check makes EntityType#create return null.
+         entity = type.create(level, EntitySpawnReason.EVENT);
       } catch (RuntimeException e) {
          entity = null;
       }

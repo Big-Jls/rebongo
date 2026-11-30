@@ -128,7 +128,7 @@ public class Bingo extends SavedData {
                target.setDisplayName(team.getName());
             }
 
-            target.setColor(Optional.of(Util.getTeamColor(team.color)));
+            target.setColor(Util.getTeamColor(team.color));
             scoreboard.addPlayerToTeam(player.getScoreboardName(), target);
          }
       }

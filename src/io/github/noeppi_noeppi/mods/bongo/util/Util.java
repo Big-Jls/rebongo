@@ -46,7 +46,6 @@ import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.scores.TeamColor;
 
 public class Util {
    public static final Component REQUIRED_ITEM = Component.translatable("bongo.tooltip.required").withStyle(ChatFormatting.GOLD);
@@ -79,24 +78,24 @@ public class Util {
     * 旧映射中橙色/棕色同为金色、品红/粉色同为亮紫，导致不同队伍在 Tab 列表颜色撞车；
     * 现在粉色用深红、棕色用深蓝，保证每个队伍都有唯一颜色。
     */
-   public static TeamColor getTeamColor(DyeColor color) {
+   public static ChatFormatting getTeamColor(DyeColor color) {
       return switch (color) {
-         case WHITE -> TeamColor.WHITE;
-         case ORANGE -> TeamColor.GOLD;
-         case MAGENTA -> TeamColor.LIGHT_PURPLE;
-         case LIGHT_BLUE -> TeamColor.AQUA;
-         case YELLOW -> TeamColor.YELLOW;
-         case LIME -> TeamColor.GREEN;
-         case PINK -> TeamColor.DARK_RED;
-         case GRAY -> TeamColor.DARK_GRAY;
-         case LIGHT_GRAY -> TeamColor.GRAY;
-         case CYAN -> TeamColor.DARK_AQUA;
-         case PURPLE -> TeamColor.DARK_PURPLE;
-         case BLUE -> TeamColor.BLUE;
-         case BROWN -> TeamColor.DARK_BLUE;
-         case GREEN -> TeamColor.DARK_GREEN;
-         case RED -> TeamColor.RED;
-         case BLACK -> TeamColor.BLACK;
+         case WHITE -> ChatFormatting.WHITE;
+         case ORANGE -> ChatFormatting.GOLD;
+         case MAGENTA -> ChatFormatting.LIGHT_PURPLE;
+         case LIGHT_BLUE -> ChatFormatting.AQUA;
+         case YELLOW -> ChatFormatting.YELLOW;
+         case LIME -> ChatFormatting.GREEN;
+         case PINK -> ChatFormatting.DARK_RED;
+         case GRAY -> ChatFormatting.DARK_GRAY;
+         case LIGHT_GRAY -> ChatFormatting.GRAY;
+         case CYAN -> ChatFormatting.DARK_AQUA;
+         case PURPLE -> ChatFormatting.DARK_PURPLE;
+         case BLUE -> ChatFormatting.BLUE;
+         case BROWN -> ChatFormatting.DARK_BLUE;
+         case GREEN -> ChatFormatting.DARK_GREEN;
+         case RED -> ChatFormatting.RED;
+         case BLACK -> ChatFormatting.BLACK;
       };
    }
 

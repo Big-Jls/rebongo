@@ -1,7 +1,8 @@
 param(
-    [string]$Version = "26.2-1.0.0-port.13",
+    [string]$Version = "26.1.2-1.0.0-port.1",
     [string]$MinecraftDir = "D:\minecraft\.minecraft",
-    [string]$NeoForgeVersion = "26.2-NeoForge_26.2.0.93",
+    [string]$NeoForgeVersion = "26.1.2",
+    [string]$NeoForgeFullVersion = "26.1.2.120",
     [string]$LibXJar = "",
     [string]$Jdk = ""
 )
@@ -17,7 +18,7 @@ if (-not $Jdk) {
 $javac = Join-Path $Jdk "bin\javac.exe"
 $jarTool = Join-Path $Jdk "bin\jar.exe"
 
-if (-not $LibXJar) { throw "Pass -LibXJar <path to LibX-26.2-8.0.0.jar>." }
+if (-not $LibXJar) { throw "Pass -LibXJar <path to LibX-26.1.2-7.0.6.jar>." }
 if (-not (Test-Path $LibXJar)) { throw "LibX jar not found: $LibXJar" }
 
 $gameJar = Join-Path $MinecraftDir "versions\$NeoForgeVersion\$NeoForgeVersion.jar"
@@ -27,10 +28,10 @@ if (-not (Test-Path $gameJar)) { throw "Minecraft/NeoForge version jar not found
 $cp = New-Object System.Collections.Generic.List[string]
 # Prefer the NeoForge-patched client jar so patched methods such as
 # ArgumentTypeInfos.registerByClass are visible at compile time.
-$patched = Join-Path $MinecraftDir "libraries\net\neoforged\minecraft-client-patched\26.2.0.93\minecraft-client-patched-26.2.0.93.jar"
+$patched = Join-Path $MinecraftDir "libraries\net\neoforged\minecraft-client-patched\$NeoForgeFullVersion\minecraft-client-patched-$NeoForgeFullVersion.jar"
 if (Test-Path $patched) { $cp.Add($patched) }
 $cp.Add($gameJar)
-$universal = Join-Path $MinecraftDir "libraries\net\neoforged\neoforge\26.2.0.93\neoforge-26.2.0.93-universal.jar"
+$universal = Join-Path $MinecraftDir "libraries\net\neoforged\neoforge\$NeoForgeFullVersion\neoforge-$NeoForgeFullVersion-universal.jar"
 if (Test-Path $universal) { $cp.Add($universal) }
 Get-ChildItem (Join-Path $MinecraftDir "libraries") -Recurse -Filter *.jar -ErrorAction SilentlyContinue |
     ForEach-Object { if ($_.FullName -ne $gameJar) { $cp.Add($_.FullName) } }
@@ -54,8 +55,11 @@ $outDir = $build -replace '\\', '/'
 
 Write-Host "Compiling ($Version) ..."
 Push-Location $root
-& $javac '-J-Duser.language=en' '-J-Duser.country=US' "@$argsFile" "-Xmaxerrs" "500" "@$srcFile"
+$oldEap = $ErrorActionPreference
+$ErrorActionPreference = 'Continue'
+& $javac '-J-Duser.language=en' '-J-Duser.country=US' "@$argsFile" "-Xmaxerrs" "500" "@$srcFile" 2>&1 | ForEach-Object { Write-Host $_ }
 $code = $LASTEXITCODE
+$ErrorActionPreference = $oldEap
 Pop-Location
 if ($code -ne 0) { throw "compile failed ($code)" }
 

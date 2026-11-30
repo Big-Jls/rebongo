@@ -5023,20 +5023,6 @@
                       "type":  "bongo.item",
                       "weight":  18,
                       "value":  {
-                                    "id":  "minecraft:cinnabar"
-                                }
-                  },
-                  {
-                      "type":  "bongo.item",
-                      "weight":  18,
-                      "value":  {
-                                    "id":  "minecraft:sulfur"
-                                }
-                  },
-                  {
-                      "type":  "bongo.item",
-                      "weight":  18,
-                      "value":  {
                                     "id":  "minecraft:resin_clump"
                                 }
                   },
@@ -5197,11 +5183,6 @@
                       "type":  "bongo.biome",
                       "weight":  18,
                       "value":  "minecraft:sparse_jungle"
-                  },
-                  {
-                      "type":  "bongo.biome",
-                      "weight":  18,
-                      "value":  "minecraft:sulfur_caves"
                   },
                   {
                       "type":  "bongo.advancement",
@@ -6209,13 +6190,6 @@
                       "type":  "bongo.item",
                       "weight":  6,
                       "value":  {
-                                    "id":  "minecraft:music_disc_bounce"
-                                }
-                  },
-                  {
-                      "type":  "bongo.item",
-                      "weight":  6,
-                      "value":  {
                                     "id":  "minecraft:music_disc_creator"
                                 }
                   },
@@ -6392,48 +6366,6 @@
                       "weight":  6,
                       "value":  {
                                     "id":  "minecraft:tadpole_bucket"
-                                }
-                  },
-                  {
-                      "type":  "bongo.item",
-                      "weight":  6,
-                      "value":  {
-                                    "id":  "minecraft:cinnabar_stairs"
-                                }
-                  },
-                  {
-                      "type":  "bongo.item",
-                      "weight":  6,
-                      "value":  {
-                                    "id":  "minecraft:cinnabar_brick_wall"
-                                }
-                  },
-                  {
-                      "type":  "bongo.item",
-                      "weight":  6,
-                      "value":  {
-                                    "id":  "minecraft:polished_cinnabar_slab"
-                                }
-                  },
-                  {
-                      "type":  "bongo.item",
-                      "weight":  6,
-                      "value":  {
-                                    "id":  "minecraft:sulfur_stairs"
-                                }
-                  },
-                  {
-                      "type":  "bongo.item",
-                      "weight":  6,
-                      "value":  {
-                                    "id":  "minecraft:sulfur_brick_wall"
-                                }
-                  },
-                  {
-                      "type":  "bongo.item",
-                      "weight":  6,
-                      "value":  {
-                                    "id":  "minecraft:polished_sulfur_slab"
                                 }
                   },
                   {
