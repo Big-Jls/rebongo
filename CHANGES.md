@@ -23,11 +23,10 @@
 - Removed 26.2-only task entries (sulfur/cinnabar blocks, sulfur caves,
   sulfur cube, sulfur spike, potent sulfur, music disc "Bounce" and the
   `husbandry/uh_oh` advancement): 10 in `easy`, 21 in `normal`, 21 in `hard`.
-
-### Notes
-
-- `normal` / `hard` still contain `bongo.enchantment` tasks, a task type
-  registered by HexBingo; without HexBingo only `easy` loads completely.
+- Removed 43 HexBingo-only `bongo.enchantment` tasks from each of `normal`
+  and `hard`. Upstream Bongo 1.20.1 has no such tasks; they made ReBongo's
+  normal/hard depend on HexBingo. Totals removed: 10 `easy`, 64 `normal`,
+  64 `hard`.
 
 ## 26.2-1.0.0-port.13 — 2026-11-18
 

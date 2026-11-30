@@ -62,7 +62,7 @@ The default key **Y** expands the whole Bingo card; its size and position can be
 ## Differences from upstream
 
 - Fully ported to Minecraft 26.1.2 / NeoForge 26.1.2.120; API changes are documented in [CHANGES.md](CHANGES.md).
-- The `normal` / `hard` task sets contain `bongo.enchantment` tasks provided by HexBingo; with ReBongo alone only `easy` loads completely.
+- The `normal` / `hard` task sets load standalone like upstream; HexBingo still registers its `bongo.enchantment` task type at runtime, but ReBongo data no longer contains tasks of that type.
 - Added `TraderSpawnPatch` so wandering traders can spawn during short rounds.
 - Upstream optional integrations (Curios, MineMention, SkyblockBuilder, Waila, JEI bookmark plugin) and `CrownRenderer` are not included in this port.
 - **World saves are not compatible**: the mod id and SavedData identifiers are back to `bongo`, so Bingo state from test worlds that used another id will not be read. Start a new world or run `/bingo create` again.

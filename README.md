@@ -64,7 +64,7 @@ LibX 请使用官方发布版（CurseForge 文件 ID 9437198）。本仓库不�
 ## 与上游的差异
 
 - 完整移植到 Minecraft 26.1.2 / NeoForge 26.1.2.120，API 重写见 [CHANGES.md](CHANGES.md)。
-- `normal` / `hard` 任务组包含 `bongo.enchantment` 任务，需要同时安装 HexBingo；只装 ReBongo 时仅 `easy` 能完整加载。
+- `normal` / `hard` 与上游一致，可独立加载；HexBingo 运行时仍会注册自己的 `bongo.enchantment` 类型，但 ReBongo 数据不再包含该类任务。
 - 新增 `TraderSpawnPatch`：短局中让流浪商人有机会刷新。
 - 上游的可选联动（Curios、MineMention、SkyblockBuilder、Waila、JEI 书签插件）以及 `CrownRenderer` 未包含在本移植源码中。
 - **存档不兼容**：mod id 与 SavedData 标识已回到 `bongo`，此前使用其它 id 的测试存档中的 Bingo 状态不会被读取，请开新世界或重新 `/bingo create`。
