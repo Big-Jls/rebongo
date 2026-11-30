@@ -1,5 +1,12 @@
 # Changelog
 
+## 26.1.2-1.0.0-port.2 — 2026-11-30
+
+### Fixed
+
+- Entity task icons are rotated another 180° so they face the player instead
+  of showing their back.
+
 ## 26.1.2-1.0.0-port.1 — 2026-11-30
 
 ### Changed

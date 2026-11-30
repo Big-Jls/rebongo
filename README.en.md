@@ -1,5 +1,9 @@
 # ReBongo — Unofficial NeoForge 26.1.2 Port of Bongo
 
+> **Branch note (26.1.2)**: this branch targets **Minecraft 26.1.2 + NeoForge 26.1.2.120 + LibX 26.1.2-7.0.6**, versioned `26.1.2-x.y.z` (currently `26.1.2-1.0.0-port.2`). For the 26.2 mainline use the `main` branch.
+>
+> **Maintenance policy**: the 26.1.2 branch only receives critical bug fixes; new features and general fixes go to 26.2 `main` first.
+
 > **Upstream projects**
 > - Bongo — <https://github.com/noeppi-noeppi/Bongo>
 > - BingoLobby — <https://github.com/noeppi-noeppi/BingoLobby>
@@ -35,7 +39,7 @@ Use the official LibX release (CurseForge file ID 9437198). This repository does
 ## Installation
 
 1. Install NeoForge 26.1.2.120+.
-2. Put `ReBongo-26.1.2-1.0.0-port.1.jar` and `LibX-26.1.2-7.0.6.jar` into `mods`.
+2. Put `ReBongo-26.1.2-1.0.0-port.2.jar` and `LibX-26.1.2-7.0.6.jar` into `mods`.
    > Since `26.2-1.0.0-port.6` the artifact is named `ReBongo-<version>.jar`. Remove old `Bingo-*.jar` files when upgrading, otherwise the same `modId = bongo` will be loaded twice.
 3. Install on both client and server.
 4. In game, an operator runs `/bingo create <tasks_id> <settings_id>` to create a game.
@@ -72,7 +76,7 @@ The default key **Y** expands the whole Bingo card; its size and position can be
 Requires JDK 25 and a NeoForge 26.1.2.120 client/server installation. Example:
 
 ```powershell
-.\build.ps1 -Version 26.1.2-1.0.0-port.1 `
+.\build.ps1 -Version 26.1.2-1.0.0-port.2 `
   -MinecraftDir "D:\minecraft\.minecraft" `
   -NeoForgeVersion "26.1.2" `
   -NeoForgeFullVersion "26.1.2.120" `
