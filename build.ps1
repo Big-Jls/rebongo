@@ -34,7 +34,11 @@ $cp.Add($gameJar)
 $universal = Join-Path $MinecraftDir "libraries\net\neoforged\neoforge\$NeoForgeFullVersion\neoforge-$NeoForgeFullVersion-universal.jar"
 if (Test-Path $universal) { $cp.Add($universal) }
 Get-ChildItem (Join-Path $MinecraftDir "libraries") -Recurse -Filter *.jar -ErrorAction SilentlyContinue |
-    ForEach-Object { if ($_.FullName -ne $gameJar) { $cp.Add($_.FullName) } }
+    ForEach-Object {
+        if (($_.FullName -ne $gameJar) -and ($_.FullName -ne $patched) -and ($_.FullName -notmatch '\\26\.2([\.\\-])') -and ($_.FullName -notmatch '\\minecraft-server-patched\\') -and ($_.FullName -notmatch '\\minecraft-client-patched\\')) {
+            $cp.Add($_.FullName)
+        }
+    }
 $cp.Add((Resolve-Path $LibXJar).Path)
 
 $sources = Get-ChildItem "$root\src" -Recurse -Filter *.java | ForEach-Object {
