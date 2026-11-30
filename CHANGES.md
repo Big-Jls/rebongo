@@ -1,5 +1,16 @@
 # Changelog
 
+## 26.2-1.0.0-port.14 — 2026-11-30
+
+### Fixed
+
+- Entity task icons are rotated another 180° so they face the player instead
+  of showing their back.
+- Removed 43 HexBingo-only `bongo.enchantment` tasks from each of `normal`
+  and `hard`, so ReBongo loads both task sets standalone. Upstream Bongo
+  1.20.1 has no such tasks; previously the whole file failed to decode without
+  HexBingo installed.
+
 ## 26.2-1.0.0-port.13 — 2026-11-18
 
 ### Fixed

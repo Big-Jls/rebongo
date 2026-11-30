@@ -117,7 +117,7 @@ public class TaskTypeEntity extends RegistryTaskType<EntityType<?>> {
             int y1 = Math.round(pos1.y());
             float scale = Math.min(Math.min(8.0F * poseScale / width, 16.0F * poseScale / height), 8.0F * poseScale / depth);
             Quaternionf rotation = new Quaternionf().rotateZ((float) Math.PI);
-            rotation.mul(new Quaternionf().rotateY((float)Math.toRadians(45.0)));
+            rotation.mul(new Quaternionf().rotateY((float)Math.toRadians(225.0)));
             float renderHeight = state.boundingBoxHeight > 0.0F ? state.boundingBoxHeight : height;
             Vector3f translation = new Vector3f(0.0F, renderHeight / 2.0F, 0.0F);
             graphics.entity(state, scale, translation, rotation, new Quaternionf(), x0, y0, x1, y1);

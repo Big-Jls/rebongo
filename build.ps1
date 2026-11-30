@@ -54,8 +54,11 @@ $outDir = $build -replace '\\', '/'
 
 Write-Host "Compiling ($Version) ..."
 Push-Location $root
-& $javac '-J-Duser.language=en' '-J-Duser.country=US' "@$argsFile" "-Xmaxerrs" "500" "@$srcFile"
+$oldEap = $ErrorActionPreference
+$ErrorActionPreference = 'Continue'
+& $javac '-J-Duser.language=en' '-J-Duser.country=US' "@$argsFile" "-Xmaxerrs" "500" "@$srcFile" 2>&1 | ForEach-Object { Write-Host $_ }
 $code = $LASTEXITCODE
+$ErrorActionPreference = $oldEap
 Pop-Location
 if ($code -ne 0) { throw "compile failed ($code)" }
 
