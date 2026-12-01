@@ -64,6 +64,9 @@ public class TaskTypeTag implements TaskType<TagWithCount> {
    }
 
    public Component contentName(TagWithCount element, @Nullable MinecraftServer server) {
+      if ("bongo:maps".equals(element.getId().toString())) {
+         return Component.translatable("bongo.tag.maps");
+      }
       return Component.literal(Util.resourceStr(element.getId()));
    }
 

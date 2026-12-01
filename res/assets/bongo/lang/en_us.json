@@ -51,6 +51,7 @@
   "bongo.task.advancement.invalid": "Invalid Advancement",
   "bongo.task.advancement.name": "Advancement",
   "bongo.task.biome.name": "Biome",
+  "bongo.tag.maps": "Maps",
   "bongo.task.complete": "%s has completed task %s",
   "bongo.task.fail": "%s has failed task %s",
   "bongo.task.entity.name": "Kill Entity",
