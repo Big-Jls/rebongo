@@ -1,5 +1,5 @@
 param(
-    [string]$Version = "26.1.2-1.0.0-port.1",
+    [string]$Version = "26.1.2-1.0.0-port.3",
     [string]$MinecraftDir = "D:\minecraft\.minecraft",
     [string]$NeoForgeVersion = "26.1.2",
     [string]$NeoForgeFullVersion = "26.1.2.120",
@@ -33,9 +33,13 @@ if (Test-Path $patched) { $cp.Add($patched) }
 $cp.Add($gameJar)
 $universal = Join-Path $MinecraftDir "libraries\net\neoforged\neoforge\$NeoForgeFullVersion\neoforge-$NeoForgeFullVersion-universal.jar"
 if (Test-Path $universal) { $cp.Add($universal) }
+# The libraries tree keeps other Minecraft / FancyModLoader versions around.
+# Compile against the loader that ships with NeoForge 26.1.2.120.
+$loaderJar = Join-Path $MinecraftDir "libraries\net\neoforged\fancymodloader\loader\11.0.15\loader-11.0.15.jar"
+if (Test-Path $loaderJar) { $cp.Add($loaderJar) }
 Get-ChildItem (Join-Path $MinecraftDir "libraries") -Recurse -Filter *.jar -ErrorAction SilentlyContinue |
     ForEach-Object {
-        if (($_.FullName -ne $gameJar) -and ($_.FullName -ne $patched) -and ($_.FullName -notmatch '\\26\.2([\.\\-])') -and ($_.FullName -notmatch '\\minecraft-server-patched\\') -and ($_.FullName -notmatch '\\minecraft-client-patched\\')) {
+        if (($_.FullName -ne $gameJar) -and ($_.FullName -ne $patched) -and ($_.FullName -notmatch '\\26\.[0-9]+([\.\\-])') -and ($_.FullName -notmatch '\\fancymodloader\\loader\\') -and ($_.FullName -notmatch '\\minecraft-server-patched\\') -and ($_.FullName -notmatch '\\minecraft-client-patched\\')) {
             $cp.Add($_.FullName)
         }
     }
