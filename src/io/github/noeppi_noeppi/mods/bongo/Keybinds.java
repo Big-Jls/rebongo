@@ -9,12 +9,14 @@
  */
 package io.github.noeppi_noeppi.mods.bongo;
 
+import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.KeyMapping.Category;
 import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
 
 public class Keybinds {
-   public static final KeyMapping BIG_OVERLAY = new KeyMapping("bongo.big_overlay", 89, Category.MISC);
+   // 26.3 输入从 GLFW 换成 SDL，GLFW 键码 89（Y）不再有效，改用 InputConstants.KEY_Y
+   public static final KeyMapping BIG_OVERLAY = new KeyMapping("bongo.big_overlay", InputConstants.KEY_Y, Category.MISC);
 
    public static void registerKeyBinds(RegisterKeyMappingsEvent event) {
       event.register(BIG_OVERLAY);

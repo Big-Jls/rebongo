@@ -24,6 +24,9 @@
 - Smoke-tested on a dedicated 26.3 test server: ReBongo and LibX load,
   `GameTasksArgument` / `GameSettingsArgument` register, and the server
   reaches `Done (...)`.
+- Fixed the Y-key big-overlay keybind: 26.3 moved input from GLFW to SDL and
+  renumbered all key codes, so the hardcoded GLFW code `89` stopped matching
+  Y. The keybind now uses `InputConstants.KEY_Y` (SDL scancode 28).
 
 ## 26.2-1.0.0-port.14 — 2026-11-30
 
