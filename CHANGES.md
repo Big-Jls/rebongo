@@ -1,27 +1,31 @@
 # Changelog
 
-## 26.3-1.0.0-port.2 — 2026-12-01
+## 26.3-1.0.0-port.1 — 2026-12-01
 
 ### Added
 
 - **Minecraft 26.3 content tasks**. Comparing the 26.2 and 26.3 registries
   found 121 new items, no new mobs and one new biome; none of them were
-  present in the task sets. They are now distributed by rarity:
+  present in the task sets.
   - `easy` (105 items): the poplar wood set (logs, wood, stripped variants,
     planks, slab, stairs, fence, fence gate, door, trapdoor, button, pressure
     plate, sign, hanging sign, sapling, shelf, boat, chest boat; weight 18-30),
     the three poplar leaf colours, red shrub and shelf mushroom (20), all 16
     cushion colours, all 16 concrete and 16 wool slab/stair variants, and the
     straw bed (15).
-  - `normal` (11 maps, weight 9): plains / desert / savanna / snowy / taiga
-    village maps, desert and jungle pyramid maps, swamp hut map, warm ocean
-    ruins map, abandoned camp map and buried mineshaft map.
-  - `hard` (5 maps, weight 8): buried treasure, buried ancient city, buried
-    trial chambers, ocean monument and woodland mansion maps.
+  - **Maps are one category**: the 16 new structure maps are not added as
+    separate item tasks. A new `bongo:maps` item tag contains `minecraft:map`,
+    `minecraft:filled_map` and all new structure maps, and each task set has a
+    single `bongo.tag` task for it (easy weight 6, normal 9, hard 12).
   - `dappled_forest` biome in all three sets (easy 18, normal 12, hard 12).
-- Task sets now contain 1083 (easy), 1029 (normal) and 1030 (hard) entries.
-
-## 26.3-1.0.0-port.1 — 2026-12-01
+- Task sets now contain 1082 (easy), 1017 (normal) and 1024 (hard) entries.
+- Advancement diff: 26.3 only adds 178 auto-generated recipe advancements; there
+  are no new gameplay advancements and none were removed, so no advancement
+  tasks changed.
+- Survival audit: every new item has a recipe, loot table, villager trade or
+  block-loot source, so no newly added item is creative-only. Scenario-only
+  items already present in the sets (buckets, elytra, music discs, pottery
+  sherds, filled map) are known survival mechanics and were kept.
 
 ### Port
 

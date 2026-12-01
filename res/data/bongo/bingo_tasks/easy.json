@@ -6328,20 +6328,6 @@
                       "type":  "bongo.item",
                       "weight":  6,
                       "value":  {
-                                    "id":  "minecraft:map"
-                                }
-                  },
-                  {
-                      "type":  "bongo.item",
-                      "weight":  6,
-                      "value":  {
-                                    "id":  "minecraft:filled_map"
-                                }
-                  },
-                  {
-                      "type":  "bongo.item",
-                      "weight":  6,
-                      "value":  {
                                     "id":  "minecraft:written_book"
                                 }
                   },
@@ -7316,6 +7302,14 @@
                       "type":  "bongo.biome",
                       "weight":  18,
                       "value":  "minecraft:dappled_forest"
+                  },
+                  {
+                      "type":  "bongo.tag",
+                      "weight":  6,
+                      "value":  {
+                                    "id":  "bongo:maps",
+                                    "count":  1
+                                }
                   }
               ]
 }
