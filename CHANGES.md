@@ -21,10 +21,14 @@
   - `dappled_forest` biome in all three sets (easy 18, normal 12, hard 12),
     with a dedicated 16x16 icon (`assets/minecraft/textures/icon/biome/
     dappled_forest.png`) matching the autumn colours of the biome.
-- Task sets now contain 1082 (easy), 1017 (normal) and 1024 (hard) entries.
+- Removed the root advancement tasks from every set: `minecraft:adventure/root`,
+  `minecraft:husbandry/root`, `minecraft:story/root` and, in hard,
+  `minecraft:end/root`. Bingo no longer asks players to complete the advancement
+  tab roots themselves. (`minecraft:nether/root` was never included.)
+- Task sets now contain 1079 (easy), 1014 (normal) and 1020 (hard) entries.
 - Advancement diff: 26.3 only adds 178 auto-generated recipe advancements; there
-  are no new gameplay advancements and none were removed, so no advancement
-  tasks changed.
+  are no new gameplay advancements and none were removed, so the remaining
+  advancement tasks are unchanged.
 - Survival audit: every new item has a recipe, loot table, villager trade or
   block-loot source, so no newly added item is creative-only. Scenario-only
   items already present in the sets (buckets, elytra, music discs, pottery
