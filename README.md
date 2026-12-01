@@ -1,6 +1,8 @@
-# ReBongo — Bongo 的非官方 NeoForge 26.2 移植
+# ReBongo — Bongo 的非官方 NeoForge 26.3 移植
 
 > English: [README.en.md](README.en.md)
+
+> **分支说明**：`main` 分支面向 **Minecraft 26.3 + NeoForge 26.3.0.118+ + LibX 26.3-9.0.0**，版本号 `26.3-x.y.z`（当前 `26.3-1.0.0-port.1`）。26.2 版本在 `26.2` 分支（仅严重 BUG 维护），26.1.2 版本在 `26.1.2` 分支。
 
 > **原项目（上游）**
 > - Bongo — <https://github.com/noeppi-noeppi/Bongo>
@@ -17,7 +19,7 @@
 
 Bongo 是一个多人宾果小游戏：玩家组队，在 Bingo Card 上完成任务（收集物品、完成进度、击杀实体、前往群系等），率先完成一行、一列或对角线的 5 个任务即获胜。
 
-本仓库把 Forge / Minecraft 1.20.1 时代的 Bongo 代码移植到 **Minecraft 26.2 / NeoForge**，并保留上游的 mod id 与命名空间：
+本仓库把 Forge / Minecraft 1.20.1 时代的 Bongo 代码移植到 **Minecraft 26.3 / NeoForge**，并保留上游的 mod id 与命名空间：
 
 - `modId = bongo`
 - 资源命名空间 `assets/bongo`、`data/bongo`
@@ -27,17 +29,17 @@ Bongo 是一个多人宾果小游戏：玩家组队，在 Bingo Card 上完成�
 
 | 依赖 | 版本 |
 |---|---|
-| Minecraft | 26.2 |
-| NeoForge | 26.2.0.93 或更高 |
+| Minecraft | 26.3 |
+| NeoForge | 26.3.0.118 或更高 |
 | Java | 25 |
-| LibX | **26.2-8.0.0**（官方版，必需，客户端与服务端都要装） |
+| LibX | **26.3-9.0.0**（官方版，必需，客户端与服务端都要装） |
 
 LibX 请使用官方发布版（CurseForge 文件 ID 9409485）。本仓库不附带、也不发布 LibX。
 
 ## 安装
 
-1. 安装 NeoForge 26.2.0.93+。
-2. 把 `ReBongo-26.2-1.0.0-port.14.jar` 与 `LibX-26.2-8.0.0.jar` 放入 `mods`。
+1. 安装 NeoForge 26.3.0.118+。
+2. 把 `ReBongo-26.3-1.0.0-port.1.jar` 与 `LibX-26.3-9.0.0.jar` 放入 `mods`。
    > 从 `26.2-1.0.0-port.6` 起构建产物改名为 `ReBongo-<version>.jar`。升级时请先删除旧的 `Bingo-*.jar`，避免同一个 `modId = bongo` 出现两个 jar。
 3. 客户端与服务端都需要安装。
 4. 进入游戏后由 OP 执行 `/bingo create <tasks_id> <settings_id>` 创建对局。
@@ -63,20 +65,20 @@ LibX 请使用官方发布版（CurseForge 文件 ID 9409485）。本仓库不�
 
 ## 与上游的差异
 
-- 完整移植到 Minecraft 26.2 / NeoForge 26.2.0.93，API 重写见 [CHANGES.md](CHANGES.md)。
+- 完整移植到 Minecraft 26.3 / NeoForge 26.3.0.118，API 重写见 [CHANGES.md](CHANGES.md)。
 - 新增 `TraderSpawnPatch`：短局中让流浪商人有机会刷新。
 - 上游的可选联动（Curios、MineMention、SkyblockBuilder、Waila、JEI 书签插件）以及 `CrownRenderer` 未包含在本移植源码中。
 - **存档不兼容**：mod id 与 SavedData 标识已回到 `bongo`，此前使用其它 id 的测试存档中的 Bingo 状态不会被读取，请开新世界或重新 `/bingo create`。
 
 ## 构建
 
-需要 JDK 25 与一份 NeoForge 26.2.0.93 客户端/服务端安装。示例：
+需要 JDK 25 与一份 NeoForge 26.3.0.118 客户端/服务端安装。示例：
 
 ```powershell
-.\build.ps1 -Version 26.2-1.0.0-port.14 `
+.\build.ps1 -Version 26.3-1.0.0-port.1 `
   -MinecraftDir "D:\minecraft\.minecraft" `
-  -NeoForgeVersion "26.2-NeoForge_26.2.0.93" `
-  -LibXJar "D:\minecraft\.minecraft\mods\LibX-26.2-8.0.0.jar"
+  -NeoForgeVersion "26.3" `
+  -LibXJar "D:\minecraft\.minecraft\mods\LibX-26.3-9.0.0.jar"
 ```
 
 脚本会编译 `src/`、把 `res/` 与 `LICENSE` / `NOTICE` / `THIRD-PARTY-NOTICES.md` 打进 `dist/ReBongo-<version>.jar`。

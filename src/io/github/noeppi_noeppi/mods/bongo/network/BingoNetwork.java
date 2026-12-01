@@ -35,7 +35,7 @@ public class BingoNetwork extends NetworkX {
          .display()
          .ifPresent(
             display -> PacketDistributor.sendToAllPlayers(
-               new AdvancementInfoUpdateMessage(advancement.id(), display.getIcon().create(), display.getTitle()), new CustomPacketPayload[0]
+               new AdvancementInfoUpdateMessage(advancement.id(), display.icon().create(), display.title()), new CustomPacketPayload[0]
             )
          );
    }
@@ -45,7 +45,7 @@ public class BingoNetwork extends NetworkX {
          .display()
          .ifPresent(
             display -> PacketDistributor.sendToPlayer(
-               player, new AdvancementInfoUpdateMessage(advancement.id(), display.getIcon().create(), display.getTitle()), new CustomPacketPayload[0]
+               player, new AdvancementInfoUpdateMessage(advancement.id(), display.icon().create(), display.title()), new CustomPacketPayload[0]
             )
          );
    }

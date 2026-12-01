@@ -64,7 +64,7 @@ public class TaskTypeAdvancement implements TaskType<Identifier> {
          AdvancementHolder advancement = server.getAdvancements().get(element);
          return (Component)(advancement == null
             ? Component.translatable("bongo.task.advancement.invalid")
-            : advancement.value().display().<Component>map(DisplayInfo::getTitle).orElse(Component.translatable("bongo.task.advancement.invalid")));
+            : advancement.value().display().<Component>map(DisplayInfo::title).orElse(Component.translatable("bongo.task.advancement.invalid")));
       } else {
          return (Component)(FMLEnvironment.getDist() == Dist.CLIENT
             ? ClientAdvancementInfo.getTranslation(element)

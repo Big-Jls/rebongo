@@ -218,7 +218,7 @@ public class EventListener {
          }
 
          protected void apply(@Nonnull Object object, @Nonnull ResourceManager resourceManager, @Nonnull ProfilerFiller profiler) {
-            for (PendingComponents<?> pending : BuiltInRegistries.DATA_COMPONENT_INITIALIZERS.build(event.getRegistryAccess())) {
+            for (PendingComponents<?> pending : BuiltInRegistries.DATA_COMPONENT_INITIALIZERS.build(event.getServerResources().getRegistryLookup())) {
                pending.apply();
             }
 

@@ -1,5 +1,30 @@
 # Changelog
 
+## 26.3-1.0.0-port.1 — 2026-12-01
+
+### Port
+
+- Upgraded from Minecraft 26.2 / NeoForge 26.2.0.93 to **Minecraft 26.3 /
+  NeoForge 26.3.0.118** with LibX **26.3-9.0.0**.
+- **`net.neoforged.neoforge.items` removed**: NeoForge 26.3 dropped the
+  capability item-handler API (`IItemHandler`, `ItemStackHandler`). The team
+  backpack now uses a small in-mod `TeamBackpack` implementation with the same
+  slot / extract / insert semantics.
+- `ServerPlayer.drop(ItemStack, boolean)` now takes a third `Prediction`
+  argument; emergency-item drops use `Prediction.SERVER_ONLY`.
+- `DisplayInfo` is a record again in 26.3: `getIcon()` / `getTitle()` are now
+  `icon()` (an `ItemStackTemplate`) / `title()`.
+- `DataComponentPatch.entrySet()` is gone; iteration now uses `keySet()` plus
+  `getPatch(type)` (a null patch value marks component removal).
+- `AddServerReloadListenersEvent.getRegistryAccess()` is gone; the component
+  initializers are built from
+  `event.getServerResources().getRegistryLookup()`.
+- Build script now uses the 26.3 vanilla jar + `NeoForgeFullVersion` and
+  excludes foreign NeoForge / patched jars from the compile classpath.
+- Smoke-tested on a dedicated 26.3 test server: ReBongo and LibX load,
+  `GameTasksArgument` / `GameSettingsArgument` register, and the server
+  reaches `Done (...)`.
+
 ## 26.2-1.0.0-port.14 — 2026-11-30
 
 ### Fixed

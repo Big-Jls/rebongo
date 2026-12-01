@@ -19,14 +19,13 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.ChestMenu;
 import net.minecraft.world.item.ItemStack;
-import net.neoforged.neoforge.items.ItemStackHandler;
 
 public class BackpackContainerProvider implements MenuProvider {
    private final Component team;
-   private final ItemStackHandler handler;
+   private final TeamBackpack handler;
    private final Runnable dirty;
 
-   public BackpackContainerProvider(Component team, ItemStackHandler handler, Runnable dirty) {
+   public BackpackContainerProvider(Component team, TeamBackpack handler, Runnable dirty) {
       this.team = team;
       this.handler = handler;
       this.dirty = dirty;
@@ -43,10 +42,10 @@ public class BackpackContainerProvider implements MenuProvider {
    }
 
    private static class HandlerContainer implements Container {
-      private final ItemStackHandler handler;
+      private final TeamBackpack handler;
       private final Runnable dirty;
 
-      private HandlerContainer(ItemStackHandler handler, Runnable dirty) {
+      private HandlerContainer(TeamBackpack handler, Runnable dirty) {
          this.handler = handler;
          this.dirty = dirty;
       }

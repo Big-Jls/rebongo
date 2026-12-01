@@ -27,8 +27,6 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.ItemStack;
-import net.neoforged.neoforge.items.IItemHandlerModifiable;
-import net.neoforged.neoforge.items.ItemStackHandler;
 
 public class Team {
    private final Bingo bingo;
@@ -38,7 +36,7 @@ public class Team {
    private int teleportsLeft;
    private boolean redeemedEmergency;
    private final List<UUID> players;
-   private final ItemStackHandler backpack;
+   private final TeamBackpack backpack;
    private TeamCompletion completion = null;
 
    public Team(Bingo bingo, DyeColor color) {
@@ -48,7 +46,7 @@ public class Team {
       this.locked = 0;
       this.teleportsLeft = 0;
       this.players = new ArrayList<>();
-      this.backpack = new ItemStackHandler(54);
+      this.backpack = new TeamBackpack(54);
    }
 
    public MutableComponent getName() {
@@ -133,7 +131,7 @@ public class Team {
 
    }
 
-   public IItemHandlerModifiable getBackPack() {
+   public TeamBackpack getBackPack() {
       return this.backpack;
    }
 

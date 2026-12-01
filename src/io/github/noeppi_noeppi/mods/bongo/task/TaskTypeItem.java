@@ -16,7 +16,6 @@ import io.github.noeppi_noeppi.mods.bongo.util.ItemRenderUtil;
 import io.github.noeppi_noeppi.mods.bongo.util.StackTagReader;
 import io.github.noeppi_noeppi.mods.bongo.util.Util;
 import java.util.Comparator;
-import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.stream.Stream;
@@ -133,8 +132,8 @@ public class TaskTypeItem implements TaskType<ItemStack> {
          return !isSpecialItem(found);
       }
 
-      for (Map.Entry<DataComponentType<?>, Optional<?>> entry : spec.entrySet()) {
-         if (!componentMatches(found, entry.getKey(), entry.getValue())) {
+      for (DataComponentType<?> key : spec.keySet()) {
+         if (!componentMatches(found, key, Optional.ofNullable(spec.getPatch(key)))) {
             return false;
          }
       }
