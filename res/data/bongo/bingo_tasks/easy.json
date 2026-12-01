@@ -4725,11 +4725,6 @@
                   },
                   {
                       "type":  "bongo.advancement",
-                      "weight":  30,
-                      "value":  "minecraft:adventure/root"
-                  },
-                  {
-                      "type":  "bongo.advancement",
                       "weight":  15,
                       "value":  "minecraft:story/enchant_item"
                   },
@@ -4755,11 +4750,6 @@
                   },
                   {
                       "type":  "bongo.advancement",
-                      "weight":  30,
-                      "value":  "minecraft:husbandry/root"
-                  },
-                  {
-                      "type":  "bongo.advancement",
                       "weight":  18,
                       "value":  "minecraft:husbandry/safely_harvest_honey"
                   },
@@ -4772,11 +4762,6 @@
                       "type":  "bongo.advancement",
                       "weight":  25,
                       "value":  "minecraft:story/mine_diamond"
-                  },
-                  {
-                      "type":  "bongo.advancement",
-                      "weight":  30,
-                      "value":  "minecraft:story/root"
                   },
                   {
                       "type":  "bongo.advancement",

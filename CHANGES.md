@@ -1,5 +1,15 @@
 # Changelog
 
+## 26.2-1.0.0-port.15 — 2026-12-02
+
+### Changed
+
+- Backported from 26.3: removed the root advancement tasks
+  (`minecraft:adventure/root`, `minecraft:husbandry/root`,
+  `minecraft:story/root` and, in hard, `minecraft:end/root`) from every task
+  set. `minecraft:nether/root` was never included. Task sets now contain
+  974 (easy), 1014 (normal) and 1020 (hard) entries.
+
 ## 26.2-1.0.0-port.14 — 2026-11-30
 
 ### Fixed

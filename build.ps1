@@ -1,7 +1,8 @@
 param(
-    [string]$Version = "26.2-1.0.0-port.13",
+    [string]$Version = "26.2-1.0.0-port.15",
     [string]$MinecraftDir = "D:\minecraft\.minecraft",
     [string]$NeoForgeVersion = "26.2-NeoForge_26.2.0.93",
+    [string]$NeoForgeFullVersion = "26.2.0.93",
     [string]$LibXJar = "",
     [string]$Jdk = ""
 )
@@ -27,13 +28,21 @@ if (-not (Test-Path $gameJar)) { throw "Minecraft/NeoForge version jar not found
 $cp = New-Object System.Collections.Generic.List[string]
 # Prefer the NeoForge-patched client jar so patched methods such as
 # ArgumentTypeInfos.registerByClass are visible at compile time.
-$patched = Join-Path $MinecraftDir "libraries\net\neoforged\minecraft-client-patched\26.2.0.93\minecraft-client-patched-26.2.0.93.jar"
+$patched = Join-Path $MinecraftDir "libraries\net\neoforged\minecraft-client-patched\$NeoForgeFullVersion\minecraft-client-patched-$NeoForgeFullVersion.jar"
 if (Test-Path $patched) { $cp.Add($patched) }
 $cp.Add($gameJar)
-$universal = Join-Path $MinecraftDir "libraries\net\neoforged\neoforge\26.2.0.93\neoforge-26.2.0.93-universal.jar"
+$universal = Join-Path $MinecraftDir "libraries\net\neoforged\neoforge\$NeoForgeFullVersion\neoforge-$NeoForgeFullVersion-universal.jar"
 if (Test-Path $universal) { $cp.Add($universal) }
+# The libraries tree keeps other Minecraft / FancyModLoader versions around.
+# Compile against the loader that ships with NeoForge 26.2.0.93.
+$loaderJar = Join-Path $MinecraftDir "libraries\net\neoforged\fancymodloader\loader\11.0.16\loader-11.0.16.jar"
+if (Test-Path $loaderJar) { $cp.Add($loaderJar) }
 Get-ChildItem (Join-Path $MinecraftDir "libraries") -Recurse -Filter *.jar -ErrorAction SilentlyContinue |
-    ForEach-Object { if ($_.FullName -ne $gameJar) { $cp.Add($_.FullName) } }
+    ForEach-Object {
+        if (($_.FullName -ne $gameJar) -and ($_.FullName -ne $patched) -and ($_.FullName -notmatch '\\26\.[0-9]+([\.\\-])') -and ($_.FullName -notmatch '\\fancymodloader\\loader\\') -and ($_.FullName -notmatch '\\minecraft-server-patched\\') -and ($_.FullName -notmatch '\\minecraft-client-patched\\')) {
+            $cp.Add($_.FullName)
+        }
+    }
 $cp.Add((Resolve-Path $LibXJar).Path)
 
 $sources = Get-ChildItem "$root\src" -Recurse -Filter *.java | ForEach-Object {
