@@ -6576,6 +6576,746 @@
                       "type":  "bongo.entity",
                       "weight":  6,
                       "value":  "minecraft:warden"
+                  },
+                  {
+                      "type":  "bongo.item",
+                      "weight":  25,
+                      "value":  {
+                                    "id":  "minecraft:poplar_log"
+                                }
+                  },
+                  {
+                      "type":  "bongo.item",
+                      "weight":  25,
+                      "value":  {
+                                    "id":  "minecraft:poplar_wood"
+                                }
+                  },
+                  {
+                      "type":  "bongo.item",
+                      "weight":  25,
+                      "value":  {
+                                    "id":  "minecraft:stripped_poplar_log"
+                                }
+                  },
+                  {
+                      "type":  "bongo.item",
+                      "weight":  25,
+                      "value":  {
+                                    "id":  "minecraft:stripped_poplar_wood"
+                                }
+                  },
+                  {
+                      "type":  "bongo.item",
+                      "weight":  25,
+                      "value":  {
+                                    "id":  "minecraft:poplar_planks"
+                                }
+                  },
+                  {
+                      "type":  "bongo.item",
+                      "weight":  25,
+                      "value":  {
+                                    "id":  "minecraft:poplar_slab"
+                                }
+                  },
+                  {
+                      "type":  "bongo.item",
+                      "weight":  25,
+                      "value":  {
+                                    "id":  "minecraft:poplar_stairs"
+                                }
+                  },
+                  {
+                      "type":  "bongo.item",
+                      "weight":  25,
+                      "value":  {
+                                    "id":  "minecraft:poplar_fence"
+                                }
+                  },
+                  {
+                      "type":  "bongo.item",
+                      "weight":  25,
+                      "value":  {
+                                    "id":  "minecraft:poplar_fence_gate"
+                                }
+                  },
+                  {
+                      "type":  "bongo.item",
+                      "weight":  25,
+                      "value":  {
+                                    "id":  "minecraft:poplar_door"
+                                }
+                  },
+                  {
+                      "type":  "bongo.item",
+                      "weight":  25,
+                      "value":  {
+                                    "id":  "minecraft:poplar_trapdoor"
+                                }
+                  },
+                  {
+                      "type":  "bongo.item",
+                      "weight":  25,
+                      "value":  {
+                                    "id":  "minecraft:poplar_button"
+                                }
+                  },
+                  {
+                      "type":  "bongo.item",
+                      "weight":  25,
+                      "value":  {
+                                    "id":  "minecraft:poplar_pressure_plate"
+                                }
+                  },
+                  {
+                      "type":  "bongo.item",
+                      "weight":  25,
+                      "value":  {
+                                    "id":  "minecraft:poplar_sign"
+                                }
+                  },
+                  {
+                      "type":  "bongo.item",
+                      "weight":  25,
+                      "value":  {
+                                    "id":  "minecraft:poplar_hanging_sign"
+                                }
+                  },
+                  {
+                      "type":  "bongo.item",
+                      "weight":  25,
+                      "value":  {
+                                    "id":  "minecraft:poplar_sapling"
+                                }
+                  },
+                  {
+                      "type":  "bongo.item",
+                      "weight":  18,
+                      "value":  {
+                                    "id":  "minecraft:poplar_shelf"
+                                }
+                  },
+                  {
+                      "type":  "bongo.item",
+                      "weight":  30,
+                      "value":  {
+                                    "id":  "minecraft:poplar_boat"
+                                }
+                  },
+                  {
+                      "type":  "bongo.item",
+                      "weight":  30,
+                      "value":  {
+                                    "id":  "minecraft:poplar_chest_boat"
+                                }
+                  },
+                  {
+                      "type":  "bongo.item",
+                      "weight":  20,
+                      "value":  {
+                                    "id":  "minecraft:orange_poplar_leaves"
+                                }
+                  },
+                  {
+                      "type":  "bongo.item",
+                      "weight":  20,
+                      "value":  {
+                                    "id":  "minecraft:red_poplar_leaves"
+                                }
+                  },
+                  {
+                      "type":  "bongo.item",
+                      "weight":  20,
+                      "value":  {
+                                    "id":  "minecraft:yellow_poplar_leaves"
+                                }
+                  },
+                  {
+                      "type":  "bongo.item",
+                      "weight":  20,
+                      "value":  {
+                                    "id":  "minecraft:red_shrub"
+                                }
+                  },
+                  {
+                      "type":  "bongo.item",
+                      "weight":  20,
+                      "value":  {
+                                    "id":  "minecraft:shelf_mushroom"
+                                }
+                  },
+                  {
+                      "type":  "bongo.item",
+                      "weight":  15,
+                      "value":  {
+                                    "id":  "minecraft:black_cushion"
+                                }
+                  },
+                  {
+                      "type":  "bongo.item",
+                      "weight":  15,
+                      "value":  {
+                                    "id":  "minecraft:blue_cushion"
+                                }
+                  },
+                  {
+                      "type":  "bongo.item",
+                      "weight":  15,
+                      "value":  {
+                                    "id":  "minecraft:brown_cushion"
+                                }
+                  },
+                  {
+                      "type":  "bongo.item",
+                      "weight":  15,
+                      "value":  {
+                                    "id":  "minecraft:cyan_cushion"
+                                }
+                  },
+                  {
+                      "type":  "bongo.item",
+                      "weight":  15,
+                      "value":  {
+                                    "id":  "minecraft:gray_cushion"
+                                }
+                  },
+                  {
+                      "type":  "bongo.item",
+                      "weight":  15,
+                      "value":  {
+                                    "id":  "minecraft:green_cushion"
+                                }
+                  },
+                  {
+                      "type":  "bongo.item",
+                      "weight":  15,
+                      "value":  {
+                                    "id":  "minecraft:light_blue_cushion"
+                                }
+                  },
+                  {
+                      "type":  "bongo.item",
+                      "weight":  15,
+                      "value":  {
+                                    "id":  "minecraft:light_gray_cushion"
+                                }
+                  },
+                  {
+                      "type":  "bongo.item",
+                      "weight":  15,
+                      "value":  {
+                                    "id":  "minecraft:lime_cushion"
+                                }
+                  },
+                  {
+                      "type":  "bongo.item",
+                      "weight":  15,
+                      "value":  {
+                                    "id":  "minecraft:magenta_cushion"
+                                }
+                  },
+                  {
+                      "type":  "bongo.item",
+                      "weight":  15,
+                      "value":  {
+                                    "id":  "minecraft:orange_cushion"
+                                }
+                  },
+                  {
+                      "type":  "bongo.item",
+                      "weight":  15,
+                      "value":  {
+                                    "id":  "minecraft:pink_cushion"
+                                }
+                  },
+                  {
+                      "type":  "bongo.item",
+                      "weight":  15,
+                      "value":  {
+                                    "id":  "minecraft:purple_cushion"
+                                }
+                  },
+                  {
+                      "type":  "bongo.item",
+                      "weight":  15,
+                      "value":  {
+                                    "id":  "minecraft:red_cushion"
+                                }
+                  },
+                  {
+                      "type":  "bongo.item",
+                      "weight":  15,
+                      "value":  {
+                                    "id":  "minecraft:white_cushion"
+                                }
+                  },
+                  {
+                      "type":  "bongo.item",
+                      "weight":  15,
+                      "value":  {
+                                    "id":  "minecraft:yellow_cushion"
+                                }
+                  },
+                  {
+                      "type":  "bongo.item",
+                      "weight":  15,
+                      "value":  {
+                                    "id":  "minecraft:straw_bed"
+                                }
+                  },
+                  {
+                      "type":  "bongo.item",
+                      "weight":  15,
+                      "value":  {
+                                    "id":  "minecraft:black_concrete_slab"
+                                }
+                  },
+                  {
+                      "type":  "bongo.item",
+                      "weight":  15,
+                      "value":  {
+                                    "id":  "minecraft:black_concrete_stairs"
+                                }
+                  },
+                  {
+                      "type":  "bongo.item",
+                      "weight":  15,
+                      "value":  {
+                                    "id":  "minecraft:black_wool_slab"
+                                }
+                  },
+                  {
+                      "type":  "bongo.item",
+                      "weight":  15,
+                      "value":  {
+                                    "id":  "minecraft:black_wool_stairs"
+                                }
+                  },
+                  {
+                      "type":  "bongo.item",
+                      "weight":  15,
+                      "value":  {
+                                    "id":  "minecraft:blue_concrete_slab"
+                                }
+                  },
+                  {
+                      "type":  "bongo.item",
+                      "weight":  15,
+                      "value":  {
+                                    "id":  "minecraft:blue_concrete_stairs"
+                                }
+                  },
+                  {
+                      "type":  "bongo.item",
+                      "weight":  15,
+                      "value":  {
+                                    "id":  "minecraft:blue_wool_slab"
+                                }
+                  },
+                  {
+                      "type":  "bongo.item",
+                      "weight":  15,
+                      "value":  {
+                                    "id":  "minecraft:blue_wool_stairs"
+                                }
+                  },
+                  {
+                      "type":  "bongo.item",
+                      "weight":  15,
+                      "value":  {
+                                    "id":  "minecraft:brown_concrete_slab"
+                                }
+                  },
+                  {
+                      "type":  "bongo.item",
+                      "weight":  15,
+                      "value":  {
+                                    "id":  "minecraft:brown_concrete_stairs"
+                                }
+                  },
+                  {
+                      "type":  "bongo.item",
+                      "weight":  15,
+                      "value":  {
+                                    "id":  "minecraft:brown_wool_slab"
+                                }
+                  },
+                  {
+                      "type":  "bongo.item",
+                      "weight":  15,
+                      "value":  {
+                                    "id":  "minecraft:brown_wool_stairs"
+                                }
+                  },
+                  {
+                      "type":  "bongo.item",
+                      "weight":  15,
+                      "value":  {
+                                    "id":  "minecraft:cyan_concrete_slab"
+                                }
+                  },
+                  {
+                      "type":  "bongo.item",
+                      "weight":  15,
+                      "value":  {
+                                    "id":  "minecraft:cyan_concrete_stairs"
+                                }
+                  },
+                  {
+                      "type":  "bongo.item",
+                      "weight":  15,
+                      "value":  {
+                                    "id":  "minecraft:cyan_wool_slab"
+                                }
+                  },
+                  {
+                      "type":  "bongo.item",
+                      "weight":  15,
+                      "value":  {
+                                    "id":  "minecraft:cyan_wool_stairs"
+                                }
+                  },
+                  {
+                      "type":  "bongo.item",
+                      "weight":  15,
+                      "value":  {
+                                    "id":  "minecraft:gray_concrete_slab"
+                                }
+                  },
+                  {
+                      "type":  "bongo.item",
+                      "weight":  15,
+                      "value":  {
+                                    "id":  "minecraft:gray_concrete_stairs"
+                                }
+                  },
+                  {
+                      "type":  "bongo.item",
+                      "weight":  15,
+                      "value":  {
+                                    "id":  "minecraft:gray_wool_slab"
+                                }
+                  },
+                  {
+                      "type":  "bongo.item",
+                      "weight":  15,
+                      "value":  {
+                                    "id":  "minecraft:gray_wool_stairs"
+                                }
+                  },
+                  {
+                      "type":  "bongo.item",
+                      "weight":  15,
+                      "value":  {
+                                    "id":  "minecraft:green_concrete_slab"
+                                }
+                  },
+                  {
+                      "type":  "bongo.item",
+                      "weight":  15,
+                      "value":  {
+                                    "id":  "minecraft:green_concrete_stairs"
+                                }
+                  },
+                  {
+                      "type":  "bongo.item",
+                      "weight":  15,
+                      "value":  {
+                                    "id":  "minecraft:green_wool_slab"
+                                }
+                  },
+                  {
+                      "type":  "bongo.item",
+                      "weight":  15,
+                      "value":  {
+                                    "id":  "minecraft:green_wool_stairs"
+                                }
+                  },
+                  {
+                      "type":  "bongo.item",
+                      "weight":  15,
+                      "value":  {
+                                    "id":  "minecraft:light_blue_concrete_slab"
+                                }
+                  },
+                  {
+                      "type":  "bongo.item",
+                      "weight":  15,
+                      "value":  {
+                                    "id":  "minecraft:light_blue_concrete_stairs"
+                                }
+                  },
+                  {
+                      "type":  "bongo.item",
+                      "weight":  15,
+                      "value":  {
+                                    "id":  "minecraft:light_blue_wool_slab"
+                                }
+                  },
+                  {
+                      "type":  "bongo.item",
+                      "weight":  15,
+                      "value":  {
+                                    "id":  "minecraft:light_blue_wool_stairs"
+                                }
+                  },
+                  {
+                      "type":  "bongo.item",
+                      "weight":  15,
+                      "value":  {
+                                    "id":  "minecraft:light_gray_concrete_slab"
+                                }
+                  },
+                  {
+                      "type":  "bongo.item",
+                      "weight":  15,
+                      "value":  {
+                                    "id":  "minecraft:light_gray_concrete_stairs"
+                                }
+                  },
+                  {
+                      "type":  "bongo.item",
+                      "weight":  15,
+                      "value":  {
+                                    "id":  "minecraft:light_gray_wool_slab"
+                                }
+                  },
+                  {
+                      "type":  "bongo.item",
+                      "weight":  15,
+                      "value":  {
+                                    "id":  "minecraft:light_gray_wool_stairs"
+                                }
+                  },
+                  {
+                      "type":  "bongo.item",
+                      "weight":  15,
+                      "value":  {
+                                    "id":  "minecraft:lime_concrete_slab"
+                                }
+                  },
+                  {
+                      "type":  "bongo.item",
+                      "weight":  15,
+                      "value":  {
+                                    "id":  "minecraft:lime_concrete_stairs"
+                                }
+                  },
+                  {
+                      "type":  "bongo.item",
+                      "weight":  15,
+                      "value":  {
+                                    "id":  "minecraft:lime_wool_slab"
+                                }
+                  },
+                  {
+                      "type":  "bongo.item",
+                      "weight":  15,
+                      "value":  {
+                                    "id":  "minecraft:lime_wool_stairs"
+                                }
+                  },
+                  {
+                      "type":  "bongo.item",
+                      "weight":  15,
+                      "value":  {
+                                    "id":  "minecraft:magenta_concrete_slab"
+                                }
+                  },
+                  {
+                      "type":  "bongo.item",
+                      "weight":  15,
+                      "value":  {
+                                    "id":  "minecraft:magenta_concrete_stairs"
+                                }
+                  },
+                  {
+                      "type":  "bongo.item",
+                      "weight":  15,
+                      "value":  {
+                                    "id":  "minecraft:magenta_wool_slab"
+                                }
+                  },
+                  {
+                      "type":  "bongo.item",
+                      "weight":  15,
+                      "value":  {
+                                    "id":  "minecraft:magenta_wool_stairs"
+                                }
+                  },
+                  {
+                      "type":  "bongo.item",
+                      "weight":  15,
+                      "value":  {
+                                    "id":  "minecraft:orange_concrete_slab"
+                                }
+                  },
+                  {
+                      "type":  "bongo.item",
+                      "weight":  15,
+                      "value":  {
+                                    "id":  "minecraft:orange_concrete_stairs"
+                                }
+                  },
+                  {
+                      "type":  "bongo.item",
+                      "weight":  15,
+                      "value":  {
+                                    "id":  "minecraft:orange_wool_slab"
+                                }
+                  },
+                  {
+                      "type":  "bongo.item",
+                      "weight":  15,
+                      "value":  {
+                                    "id":  "minecraft:orange_wool_stairs"
+                                }
+                  },
+                  {
+                      "type":  "bongo.item",
+                      "weight":  15,
+                      "value":  {
+                                    "id":  "minecraft:pink_concrete_slab"
+                                }
+                  },
+                  {
+                      "type":  "bongo.item",
+                      "weight":  15,
+                      "value":  {
+                                    "id":  "minecraft:pink_concrete_stairs"
+                                }
+                  },
+                  {
+                      "type":  "bongo.item",
+                      "weight":  15,
+                      "value":  {
+                                    "id":  "minecraft:pink_wool_slab"
+                                }
+                  },
+                  {
+                      "type":  "bongo.item",
+                      "weight":  15,
+                      "value":  {
+                                    "id":  "minecraft:pink_wool_stairs"
+                                }
+                  },
+                  {
+                      "type":  "bongo.item",
+                      "weight":  15,
+                      "value":  {
+                                    "id":  "minecraft:purple_concrete_slab"
+                                }
+                  },
+                  {
+                      "type":  "bongo.item",
+                      "weight":  15,
+                      "value":  {
+                                    "id":  "minecraft:purple_concrete_stairs"
+                                }
+                  },
+                  {
+                      "type":  "bongo.item",
+                      "weight":  15,
+                      "value":  {
+                                    "id":  "minecraft:purple_wool_slab"
+                                }
+                  },
+                  {
+                      "type":  "bongo.item",
+                      "weight":  15,
+                      "value":  {
+                                    "id":  "minecraft:purple_wool_stairs"
+                                }
+                  },
+                  {
+                      "type":  "bongo.item",
+                      "weight":  15,
+                      "value":  {
+                                    "id":  "minecraft:red_concrete_slab"
+                                }
+                  },
+                  {
+                      "type":  "bongo.item",
+                      "weight":  15,
+                      "value":  {
+                                    "id":  "minecraft:red_concrete_stairs"
+                                }
+                  },
+                  {
+                      "type":  "bongo.item",
+                      "weight":  15,
+                      "value":  {
+                                    "id":  "minecraft:red_wool_slab"
+                                }
+                  },
+                  {
+                      "type":  "bongo.item",
+                      "weight":  15,
+                      "value":  {
+                                    "id":  "minecraft:red_wool_stairs"
+                                }
+                  },
+                  {
+                      "type":  "bongo.item",
+                      "weight":  15,
+                      "value":  {
+                                    "id":  "minecraft:white_concrete_slab"
+                                }
+                  },
+                  {
+                      "type":  "bongo.item",
+                      "weight":  15,
+                      "value":  {
+                                    "id":  "minecraft:white_concrete_stairs"
+                                }
+                  },
+                  {
+                      "type":  "bongo.item",
+                      "weight":  15,
+                      "value":  {
+                                    "id":  "minecraft:white_wool_slab"
+                                }
+                  },
+                  {
+                      "type":  "bongo.item",
+                      "weight":  15,
+                      "value":  {
+                                    "id":  "minecraft:white_wool_stairs"
+                                }
+                  },
+                  {
+                      "type":  "bongo.item",
+                      "weight":  15,
+                      "value":  {
+                                    "id":  "minecraft:yellow_concrete_slab"
+                                }
+                  },
+                  {
+                      "type":  "bongo.item",
+                      "weight":  15,
+                      "value":  {
+                                    "id":  "minecraft:yellow_concrete_stairs"
+                                }
+                  },
+                  {
+                      "type":  "bongo.item",
+                      "weight":  15,
+                      "value":  {
+                                    "id":  "minecraft:yellow_wool_slab"
+                                }
+                  },
+                  {
+                      "type":  "bongo.item",
+                      "weight":  15,
+                      "value":  {
+                                    "id":  "minecraft:yellow_wool_stairs"
+                                }
+                  },
+                  {
+                      "type":  "bongo.biome",
+                      "weight":  18,
+                      "value":  "minecraft:dappled_forest"
                   }
               ]
 }
