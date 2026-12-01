@@ -18,7 +18,9 @@
     `minecraft:filled_map` and all new structure maps, and each task set has a
     single `bongo.tag` task for it (easy weight 6, normal 9, hard 12). The task
     is displayed as **地图** in Chinese and **Maps** in English.
-  - `dappled_forest` biome in all three sets (easy 18, normal 12, hard 12).
+  - `dappled_forest` biome in all three sets (easy 18, normal 12, hard 12),
+    with a dedicated 16x16 icon (`assets/minecraft/textures/icon/biome/
+    dappled_forest.png`) matching the autumn colours of the biome.
 - Task sets now contain 1082 (easy), 1017 (normal) and 1024 (hard) entries.
 - Advancement diff: 26.3 only adds 178 auto-generated recipe advancements; there
   are no new gameplay advancements and none were removed, so no advancement
