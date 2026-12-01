@@ -29,12 +29,14 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 import net.neoforged.fml.loading.FMLEnvironment;
 
 public class TaskTypeAdvancement implements TaskType<Identifier> {
    public static final TaskTypeAdvancement INSTANCE = new TaskTypeAdvancement();
+   private static final Identifier FILLED_MAP_ICON = Identifier.fromNamespaceAndPath("minecraft", "textures/item/filled_map.png");
 
    private TaskTypeAdvancement() {
    }
@@ -125,6 +127,12 @@ public class TaskTypeAdvancement implements TaskType<Identifier> {
    @OnlyIn(Dist.CLIENT)
    public void renderSlotContent(Minecraft mc, GuiGraphicsExtractor graphics, Identifier element, boolean bigBongo) {
       ItemStack icon = ClientAdvancementInfo.getDisplay(element);
-      ItemRenderUtil.renderItem(graphics, icon, false);
+      if (icon.is(Items.MAP)) {
+         // 26.3's empty map texture is nearly blank, which makes map-based
+         // advancements (e.g. Subspace Bubble) look like they have no icon.
+         ItemRenderUtil.blit(graphics, FILLED_MAP_ICON, 0, 0, 0, 0, 16, 16, 16, 16);
+      } else {
+         ItemRenderUtil.renderItem(graphics, icon, false);
+      }
    }
 }

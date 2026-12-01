@@ -34,6 +34,13 @@
   items already present in the sets (buckets, elytra, music discs, pottery
   sherds, filled map) are known survival mechanics and were kept.
 
+### Fixed
+
+- Advancement tasks whose display icon is `minecraft:map` (for example
+  **Subspace Bubble** / 曲速泡) now draw the filled-map icon on the Bingo
+  card. 26.3 changed the empty-map item texture to an almost blank parchment,
+  which made those tasks look like they had no icon at all.
+
 ### Port
 
 - Upgraded from Minecraft 26.2 / NeoForge 26.2.0.93 to **Minecraft 26.3 /
