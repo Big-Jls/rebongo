@@ -29,16 +29,20 @@ import java.io.IOException;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Map.Entry;
+import java.util.Set;
 import javax.annotation.Nonnull;
 import net.minecraft.ChatFormatting;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponentInitializers.PendingComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.Identifier;
+import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.server.level.ServerPlayer.RespawnConfig;
 import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.server.packs.resources.SimplePreparableReloadListener;
 import net.minecraft.server.permissions.PermissionLevel;
@@ -54,6 +58,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.biome.Biome;
+import net.minecraft.world.level.storage.LevelData.RespawnData;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 import net.neoforged.bus.api.EventPriority;
@@ -70,6 +75,7 @@ import net.neoforged.neoforge.event.entity.player.AdvancementEvent.AdvancementEa
 import net.neoforged.neoforge.event.entity.player.PlayerEvent.NameFormat;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent.PlayerChangedDimensionEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent.PlayerLoggedInEvent;
+import net.neoforged.neoforge.event.entity.player.PlayerEvent.PlayerRespawnEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent.TabListNameFormat;
 import net.neoforged.neoforge.event.server.ServerStartedEvent;
 import net.neoforged.neoforge.event.tick.ServerTickEvent.Post;
@@ -109,6 +115,63 @@ public class EventListener {
    @SubscribeEvent
    public void playerChangeDim(PlayerChangedDimensionEvent event) {
       BingoMod.getNetwork().updateBingo(event.getEntity());
+   }
+
+   // 26.3 原版在 forced 重生点无效时会回退到世界出生点；对局中把玩家送回自己的重生点。
+   @SubscribeEvent(priority = EventPriority.LOWEST)
+   public void playerRespawn(PlayerRespawnEvent event) {
+      if (!(event.getEntity() instanceof ServerPlayer player)) {
+         return;
+      }
+
+      Bingo bingo = Bingo.get(player.level());
+      if (!bingo.running() || bingo.getTeam(player) == null) {
+         return;
+      }
+
+      RespawnConfig config = player.getRespawnConfig();
+      if (config == null) {
+         return;
+      }
+
+      RespawnData data = config.respawnData();
+      MinecraftServer server = player.level().getServer();
+      if (server == null) {
+         return;
+      }
+
+      ServerLevel target = server.getLevel(data.dimension());
+      if (target == null) {
+         return;
+      }
+
+      BlockPos spawn = safeRespawnPos(target, data.pos());
+      if (player.level().dimension().equals(target.dimension()) && player.blockPosition().distSqr(spawn) <= 4.0) {
+         return;
+      }
+
+      player.teleportTo(target, spawn.getX() + 0.5, spawn.getY(), spawn.getZ() + 0.5, Set.of(), data.yaw(), data.pitch(), false);
+      player.setRespawnPosition(new RespawnConfig(RespawnData.of(target.dimension(), spawn, data.yaw(), data.pitch()), true), false);
+      player.resetFallDistance();
+   }
+
+   private static BlockPos safeRespawnPos(ServerLevel level, BlockPos base) {
+      if (Util.validSpawn(level, base)) {
+         return base;
+      }
+
+      for (int dy = 0; dy <= 4; dy++) {
+         for (int dx = -3; dx <= 3; dx++) {
+            for (int dz = -3; dz <= 3; dz++) {
+               BlockPos pos = base.offset(dx, dy, dz);
+               if (Util.validSpawn(level, pos)) {
+                  return pos;
+               }
+            }
+         }
+      }
+
+      return base;
    }
 
    @SubscribeEvent

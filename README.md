@@ -2,7 +2,7 @@
 
 > English: [README.en.md](README.en.md)
 
-> **分支说明**：`main` 分支面向 **Minecraft 26.3 + NeoForge 26.3.0.118+ + LibX 26.3-9.0.0**，版本号 `26.3-x.y.z`（当前 `26.3-1.0.0-port.1`）。26.2 版本在 `26.2` 分支（仅严重 BUG 维护），26.1.2 版本在 `26.1.2` 分支。
+> **分支说明**：`main` 分支面向 **Minecraft 26.3 + NeoForge 26.3.0.118+ + LibX 26.3-9.0.0**，版本号 `26.3-x.y.z`（当前 `26.3-1.0.0-port.2`）。26.2 版本在 `26.2` 分支（仅严重 BUG 维护），26.1.2 版本在 `26.1.2` 分支。
 
 > **原项目（上游）**
 > - Bongo — <https://github.com/noeppi-noeppi/Bongo>
@@ -39,7 +39,7 @@ LibX 请使用官方发布版（CurseForge 文件 ID 9409485）。本仓库不�
 ## 安装
 
 1. 安装 NeoForge 26.3.0.118+。
-2. 把 `ReBongo-26.3-1.0.0-port.1.jar` 与 `LibX-26.3-9.0.0.jar` 放入 `mods`。
+2. 把 `ReBongo-26.3-1.0.0-port.2.jar` 与 `LibX-26.3-9.0.0.jar` 放入 `mods`。
    > 从 `26.2-1.0.0-port.6` 起构建产物改名为 `ReBongo-<version>.jar`。升级时请先删除旧的 `Bingo-*.jar`，避免同一个 `modId = bongo` 出现两个 jar。
 3. 客户端与服务端都需要安装。
 4. 进入游戏后由 OP 执行 `/bingo create <tasks_id> <settings_id>` 创建对局。
@@ -75,7 +75,7 @@ LibX 请使用官方发布版（CurseForge 文件 ID 9409485）。本仓库不�
 需要 JDK 25 与一份 NeoForge 26.3.0.118 客户端/服务端安装。示例：
 
 ```powershell
-.\build.ps1 -Version 26.3-1.0.0-port.1 `
+.\build.ps1 -Version 26.3-1.0.0-port.2 `
   -MinecraftDir "D:\minecraft\.minecraft" `
   -NeoForgeVersion "26.3" `
   -LibXJar "D:\minecraft\.minecraft\mods\LibX-26.3-9.0.0.jar"

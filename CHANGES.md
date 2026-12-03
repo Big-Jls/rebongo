@@ -1,5 +1,19 @@
 # Changelog
 
+## 26.3-1.0.0-port.2 — 2026-12-03
+
+### Fixed
+
+- **Team respawn points no longer fall back to the world spawn**. In 26.3,
+  when the forced respawn position is considered invalid, vanilla respawns the
+  player at the world spawn instead. `EventListener.playerRespawn` now runs at
+  `EventPriority.LOWEST` during an active game, reads the player's
+  `RespawnConfig`, searches up to 4 blocks vertically and 3 blocks
+  horizontally for a safe position with `Util.validSpawn`, then teleports the
+  player back to the team respawn point and rewrites the respawn position.
+- Known limitation: sleeping in a bed mid-game still overwrites the team
+  respawn point for that player.
+
 ## 26.3-1.0.0-port.1 — 2026-12-01
 
 ### Added
