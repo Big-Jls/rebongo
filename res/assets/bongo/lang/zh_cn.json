@@ -1,6 +1,9 @@
 {
   "bongo.backpack": "背包：",
   "bongo.big_overlay": "放大Bingo面板",
+  "bongo.key.night_vision": "开关无限夜视",
+  "bongo.night_vision.on": "无限夜视已开启",
+  "bongo.night_vision.off": "无限夜视已关闭",
   "bongo.cmd.bp.norun": "你无法打开队伍共享背包，因为没有进行中的游戏。",
   "bongo.cmd.bp.noteam": "加入一支队伍才能打开队伍共享背包。",
   "bongo.cmd.create.done": " 创建了一场游戏。",

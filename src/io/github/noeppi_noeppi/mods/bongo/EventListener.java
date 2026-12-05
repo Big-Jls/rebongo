@@ -22,6 +22,7 @@ import io.github.noeppi_noeppi.mods.bongo.task.TaskTypeEntity;
 import io.github.noeppi_noeppi.mods.bongo.task.TaskTypeItem;
 import io.github.noeppi_noeppi.mods.bongo.task.TaskTypeStat;
 import io.github.noeppi_noeppi.mods.bongo.task.TaskTypeTag;
+import io.github.noeppi_noeppi.mods.bongo.util.NightVision;
 import io.github.noeppi_noeppi.mods.bongo.util.StatAndValue;
 import io.github.noeppi_noeppi.mods.bongo.util.TagWithCount;
 import io.github.noeppi_noeppi.mods.bongo.util.Util;
@@ -52,8 +53,6 @@ import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.util.profiling.ProfilerFiller;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffect;
-import net.minecraft.world.effect.MobEffectInstance;
-import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
@@ -207,8 +206,8 @@ public class EventListener {
 
    @SubscribeEvent
    public void playerTick(net.neoforged.neoforge.event.tick.PlayerTickEvent.Post event) {
-      if (event.getEntity() instanceof ServerPlayer serverPlayer && !serverPlayer.hasEffect(MobEffects.NIGHT_VISION)) {
-         serverPlayer.addEffect(new MobEffectInstance(MobEffects.NIGHT_VISION, -1, 0, true, false, false));
+      if (event.getEntity() instanceof ServerPlayer serverPlayer) {
+         NightVision.tick(serverPlayer);
       }
 
       if (!event.getEntity().level().isClientSide() && event.getEntity().tickCount % 20 == 0 && event.getEntity() instanceof ServerPlayer) {

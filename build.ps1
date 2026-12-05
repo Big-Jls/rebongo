@@ -35,7 +35,7 @@ $universal = Join-Path $MinecraftDir "libraries\net\neoforged\neoforge\$NeoForge
 if (Test-Path $universal) { $cp.Add($universal) }
 Get-ChildItem (Join-Path $MinecraftDir "libraries") -Recurse -Filter *.jar -ErrorAction SilentlyContinue |
     ForEach-Object {
-        if (($_.FullName -ne $gameJar) -and ($_.FullName -ne $patched) -and ($_.FullName -notmatch '\\26\.[0-9]+([\.\\-])') -and ($_.FullName -notmatch '\\minecraft-server-patched\\') -and ($_.FullName -notmatch '\\minecraft-client-patched\\')) {
+        if (($_.FullName -ne $gameJar) -and ($_.FullName -ne $patched) -and ($_.FullName -notmatch '\\26\.[0-9]+([\.\\-])') -and ($_.FullName -notmatch '\\minecraft-server-patched\\') -and ($_.FullName -notmatch '\\minecraft-client-patched\\') -and ($_.FullName -notmatch '\\fancymodloader\\loader\\1[01]\.')) {
             $cp.Add($_.FullName)
         }
     }

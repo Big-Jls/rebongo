@@ -24,10 +24,11 @@ public class BingoNetwork extends NetworkX {
       super(mod);
       this.register(new BingoUpdateMessage.Handler());
       this.register(new AdvancementInfoUpdateMessage.Handler());
+      this.register(new NightVisionToggleMessage.Handler());
    }
 
    protected String getVersion() {
-      return "4";
+      return "5";
    }
 
    public void syncAdvancement(AdvancementHolder advancement) {
