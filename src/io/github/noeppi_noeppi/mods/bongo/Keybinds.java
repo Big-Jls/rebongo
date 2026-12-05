@@ -22,8 +22,8 @@ import net.neoforged.neoforge.client.network.ClientPacketDistributor;
 
 public class Keybinds {
    public static final KeyMapping BIG_OVERLAY = new KeyMapping("bongo.big_overlay", 89, Category.MISC);
-   // P：切换个人无限夜视（HexBingo 已占用 K/V/T/R/G，避免冲突）
-   public static final KeyMapping NIGHT_VISION = new KeyMapping("bongo.key.night_vision", InputConstants.KEY_P, Category.MISC);
+   // N：切换个人无限夜视（P 是原版社交屏幕默认键；HexBingo 已占用 K/V/T/R/G/O）
+   public static final KeyMapping NIGHT_VISION = new KeyMapping("bongo.key.night_vision", InputConstants.KEY_N, Category.MISC);
 
    public static void registerKeyBinds(RegisterKeyMappingsEvent event) {
       event.register(BIG_OVERLAY);

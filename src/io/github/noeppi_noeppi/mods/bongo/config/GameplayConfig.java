@@ -23,7 +23,7 @@ public class GameplayConfig {
    public static void init(Builder builder) {
       nightVisionDefault = builder.comment(
             "Whether players receive infinite night vision by default.",
-            "Players can always toggle their own night vision with the configured key (default P)."
+            "Players can always toggle their own night vision with the configured key (default N)."
          )
          .define("night_vision_default", true);
    }
