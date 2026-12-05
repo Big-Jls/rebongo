@@ -12,7 +12,7 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 
 /**
- * ReBongo 自带的无限夜视：玩家按 P 键可单独开关，默认值由服务端配置
+ * ReBongo 自带的无限夜视：玩家按 N 键可单独开关，默认值由服务端配置
  * {@code night_vision_default} 决定。个人选择保存在玩家持久化数据中。
  */
 public final class NightVision {
