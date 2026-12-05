@@ -177,6 +177,8 @@ public class Team {
       nbt.putInt("locked", this.locked);
       nbt.putInt("teleportsLeft", this.teleportsLeft);
       nbt.putBoolean("redeemedEmergency", this.redeemedEmergency);
+      // 团队背包持久化：官方 Bongo 会随世界保存背包内容，移植时曾丢失
+      nbt.put("backpack", this.backpack.serializeNBT());
       ListTag playerList = new ListTag();
 
       for (UUID uuid : this.players) {
@@ -194,6 +196,10 @@ public class Team {
       this.locked = nbt.getIntOr("locked", 0);
       this.teleportsLeft = nbt.getIntOr("teleportsLeft", 0);
       this.redeemedEmergency = nbt.getBooleanOr("redeemedEmergency", false);
+      if (nbt.contains("backpack")) {
+         this.backpack.deserializeNBT(nbt.getCompoundOrEmpty("backpack"));
+      }
+
       if (nbt.contains("players")) {
          ListTag playerList = nbt.getListOrEmpty("players");
          this.players.clear();

@@ -3,5 +3,24 @@
     "invulnerable": false,
     "friendly_fire": false,
     "pvp": true
+  },
+  "equipment": {
+    "inventory": [
+      {
+        "id": "minecraft:stone_sword"
+      }
+    ],
+    "head": {
+      "id": "minecraft:leather_helmet"
+    },
+    "chest": {
+      "id": "minecraft:leather_chestplate"
+    },
+    "legs": {
+      "id": "minecraft:leather_leggings"
+    },
+    "feet": {
+      "id": "minecraft:leather_boots"
+    }
   }
 }
