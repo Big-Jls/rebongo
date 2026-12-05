@@ -10,6 +10,7 @@
 package io.github.noeppi_noeppi.mods.bongo.data;
 
 import io.github.noeppi_noeppi.mods.bongo.Bingo;
+import io.github.noeppi_noeppi.mods.bongo.util.StackTagReader;
 import io.github.noeppi_noeppi.mods.bongo.util.Util;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -20,6 +21,7 @@ import java.util.stream.Collectors;
 import java.util.stream.IntStream;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
+import net.minecraft.nbt.NbtOps;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.network.chat.Style;
@@ -179,6 +181,19 @@ public class Team {
       nbt.putInt("locked", this.locked);
       nbt.putInt("teleportsLeft", this.teleportsLeft);
       nbt.putBoolean("redeemedEmergency", this.redeemedEmergency);
+      // 团队背包持久化：官方 Bongo 会随世界保存背包内容，移植时曾丢失
+      ListTag bpList = new ListTag();
+
+      for (int i = 0; i < this.backpack.getSlots(); i++) {
+         ItemStack stack = this.backpack.getStackInSlot(i);
+         try {
+            bpList.add(StackTagReader.SAFE_ITEM_STACK.encodeStart(NbtOps.INSTANCE, stack).getOrThrow());
+         } catch (Exception e) {
+            bpList.add(new CompoundTag());
+         }
+      }
+
+      nbt.put("backpack", bpList);
       ListTag playerList = new ListTag();
 
       for (UUID uuid : this.players) {
@@ -196,6 +211,25 @@ public class Team {
       this.locked = nbt.getIntOr("locked", 0);
       this.teleportsLeft = nbt.getIntOr("teleportsLeft", 0);
       this.redeemedEmergency = nbt.getBooleanOr("redeemedEmergency", false);
+      if (nbt.contains("backpack")) {
+         ListTag bpList = nbt.getListOrEmpty("backpack");
+
+         for (int i = 0; i < this.backpack.getSlots(); i++) {
+            if (i >= bpList.size()) {
+               this.backpack.setStackInSlot(i, ItemStack.EMPTY);
+               continue;
+            }
+
+            try {
+               this.backpack.setStackInSlot(
+                  i, StackTagReader.SAFE_ITEM_STACK.parse(NbtOps.INSTANCE, bpList.get(i)).result().orElse(ItemStack.EMPTY)
+               );
+            } catch (Exception e) {
+               this.backpack.setStackInSlot(i, ItemStack.EMPTY);
+            }
+         }
+      }
+
       if (nbt.contains("players")) {
          ListTag playerList = nbt.getListOrEmpty("players");
          this.players.clear();

@@ -11,9 +11,11 @@
                   "teleporter":  "bongo.no_tp"
               },
     "equipment":  {
-                      "inventory":  {
-                                        "id":  "minecraft:stone_sword"
-                                    },
+                      "inventory":  [
+                                        {
+                                            "id":  "minecraft:stone_sword"
+                                        }
+                                    ],
                       "head":  {
                                    "id":  "minecraft:leather_helmet"
                                },

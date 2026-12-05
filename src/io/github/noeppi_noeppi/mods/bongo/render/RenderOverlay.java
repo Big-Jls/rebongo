@@ -34,7 +34,9 @@ public class RenderOverlay implements GuiLayer {
    public static RenderOverlay INSTANCE = new RenderOverlay();
    public static final Identifier BINGO_TEXTURE = Identifier.fromNamespaceAndPath(BingoMod.getInstance().modid, "textures/overlay/bingo.png");
    public static final Identifier BINGO_SLOTS_TEXTURE = Identifier.fromNamespaceAndPath(BingoMod.getInstance().modid, "textures/overlay/bingo_slots.png");
-   public static final Identifier BEACON_TEXTURE = Identifier.fromNamespaceAndPath("minecraft", "textures/gui/container/beacon.png");
+   // 26.x 原版 beacon.png 已移除信标界面按钮纹理，改为模组自带图标（从旧版纹理提取）
+   public static final Identifier COMPLETED_ICON_TEXTURE = Identifier.fromNamespaceAndPath(BingoMod.getInstance().modid, "textures/overlay/completed.png");
+   public static final Identifier LOCKED_ICON_TEXTURE = Identifier.fromNamespaceAndPath(BingoMod.getInstance().modid, "textures/overlay/locked.png");
    public static final Identifier BARRIER_TEXTURE = Identifier.fromNamespaceAndPath("minecraft", "textures/item/barrier.png");
    public static final Identifier COMPLETED_TEXTURE = Identifier.fromNamespaceAndPath(BingoMod.getInstance().modid, "textures/overlay/completed_rects.png");
    public static final Identifier ICONS_TEXTURE = Identifier.fromNamespaceAndPath(BingoMod.getInstance().modid, "textures/overlay/icons.png");
@@ -160,12 +162,12 @@ public class RenderOverlay implements GuiLayer {
 
                   if (team != null) {
                      if (team.completed(slot)) {
-                        ItemRenderUtil.blit(graphics, BEACON_TEXTURE, xSlot * 27, ySlot * 27, 90, 222, 16, 16, 256, 256);
+                        ItemRenderUtil.blit(graphics, COMPLETED_ICON_TEXTURE, xSlot * 27, ySlot * 27, 0, 0, 16, 16, 16, 16);
                      } else if (team.locked(slot)) {
                         graphics.pose().pushMatrix();
                         graphics.pose().translate(xSlot * 27, ySlot * 27);
                         graphics.pose().scale(1.0666667F, 1.0666667F);
-                        ItemRenderUtil.blit(graphics, BEACON_TEXTURE, 0, 0, 113, 222, 15, 15, 256, 256);
+                        ItemRenderUtil.blit(graphics, LOCKED_ICON_TEXTURE, 0, 0, 0, 0, 15, 15, 16, 16);
                         graphics.pose().popMatrix();
                      }
                   }
