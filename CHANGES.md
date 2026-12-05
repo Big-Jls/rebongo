@@ -1,13 +1,14 @@
 # Changelog
 
-## 26.1.2-1.0.0-port.5 — 2026-12-06
+## 26.1.2-1.0.0-port.6 — 2026-12-06
 
 ### Added
 
 - **Infinite night vision can now be toggled per player.** ReBongo still grants
-  infinite night vision by default, but every player can press **P** (rebindable
+  infinite night vision by default, but every player can press **N** (rebindable
   in Controls) to enable or disable it for themselves. The choice is stored in
   player data and survives relogging.
+  (P is the vanilla Social Interactions key, so N is used instead.)
 - **New server config `night_vision_default`** (default `true`) controls the
   default state for players who never toggled it.
 
