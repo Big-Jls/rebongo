@@ -1,5 +1,24 @@
 # Changelog
 
+## 26.1.2-1.0.0-port.4 — 2026-12-05
+
+### Fixed
+
+- **Locked task icons are visible again.** Minecraft 26.x removed the beacon
+  GUI button sprites from `beacon.png`, so the completed/locked overlays
+  rendered from that texture were fully transparent. The mod now ships its own
+  `completed.png` / `locked.png` overlay icons extracted from the old texture.
+- **`castbingo:pvp` starting equipment restored.** The upstream `bongo:pvp`
+  settings ship a leather armour set plus a stone sword. The port had dropped
+  the `equipment` section when splitting the settings. `castbingo:pvp` now
+  matches the original 26.x item format again.
+- **Team backpacks are persisted again.** The upstream mod saves the 54-slot
+  team backpack with the world data; the port never serialised it, so contents
+  were lost on server restarts. All slots are now serialised via the item
+  stack codec.
+- **`/bingo start` and `/bingo spread` now require permission level 2**,
+  matching upstream behaviour.
+
 ## 26.1.2-1.0.0-port.3 — 2026-12-02
 
 ### Changed
