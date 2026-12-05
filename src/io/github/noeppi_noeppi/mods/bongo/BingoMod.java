@@ -15,6 +15,7 @@ import io.github.noeppi_noeppi.mods.bongo.command.BingoCommands;
 import io.github.noeppi_noeppi.mods.bongo.command.arg.GameSettingsArgument;
 import io.github.noeppi_noeppi.mods.bongo.command.arg.GameTasksArgument;
 import io.github.noeppi_noeppi.mods.bongo.config.ClientConfig;
+import io.github.noeppi_noeppi.mods.bongo.config.GameplayConfig;
 import io.github.noeppi_noeppi.mods.bongo.effect.DefaultEffects;
 import io.github.noeppi_noeppi.mods.bongo.network.BingoNetwork;
 import io.github.noeppi_noeppi.mods.bongo.render.RenderOverlay;
@@ -76,6 +77,7 @@ public final class BingoMod extends ModX {
       instance = this;
       network = new BingoNetwork(this);
       container.registerConfig(Type.CLIENT, ClientConfig.CLIENT_CONFIG);
+      container.registerConfig(Type.SERVER, GameplayConfig.SERVER_CONFIG);
 
       // 命令参数类型必须注册进 ArgumentTypeInfos.BY_CLASS，否则同步命令树时
       // 会抛出 Unrecognized argument type 并导致玩家无法进入世界
@@ -92,6 +94,7 @@ public final class BingoMod extends ModX {
       if (FMLEnvironment.getDist() == Dist.CLIENT) {
          bus.addListener(this::registerGuiLayers);
          bus.addListener(Keybinds::registerKeyBinds);
+         NeoForge.EVENT_BUS.register(Keybinds.class);
       }
 
       NeoForge.EVENT_BUS.register(new EventListener());

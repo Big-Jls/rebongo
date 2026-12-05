@@ -9,14 +9,33 @@
  */
 package io.github.noeppi_noeppi.mods.bongo;
 
+import com.mojang.blaze3d.platform.InputConstants;
+import io.github.noeppi_noeppi.mods.bongo.network.NightVisionToggleMessage;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.KeyMapping.Category;
+import net.minecraft.client.Minecraft;
+import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.neoforge.client.event.ClientTickEvent.Post;
 import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
+import net.neoforged.neoforge.client.network.ClientPacketDistributor;
 
 public class Keybinds {
    public static final KeyMapping BIG_OVERLAY = new KeyMapping("bongo.big_overlay", 89, Category.MISC);
+   // P：切换个人无限夜视（HexBingo 已占用 K/V/T/R/G，避免冲突）
+   public static final KeyMapping NIGHT_VISION = new KeyMapping("bongo.key.night_vision", InputConstants.KEY_P, Category.MISC);
 
    public static void registerKeyBinds(RegisterKeyMappingsEvent event) {
       event.register(BIG_OVERLAY);
+      event.register(NIGHT_VISION);
+   }
+
+   @SubscribeEvent
+   public static void clientTick(Post event) {
+      while (NIGHT_VISION.consumeClick()) {
+         if (Minecraft.getInstance().getConnection() != null) {
+            ClientPacketDistributor.sendToServer(new NightVisionToggleMessage(), new CustomPacketPayload[0]);
+         }
+      }
    }
 }
