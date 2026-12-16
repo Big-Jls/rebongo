@@ -13,6 +13,7 @@ import com.google.common.collect.ImmutableList;
 import com.google.common.collect.ImmutableMap;
 import com.google.common.collect.ImmutableMap.Builder;
 import com.mojang.serialization.Codec;
+import io.github.noeppi_noeppi.mods.bongo.compat.jei.JeiIntegration;
 import io.github.noeppi_noeppi.mods.bongo.config.ClientConfig;
 import io.github.noeppi_noeppi.mods.bongo.data.Team;
 import io.github.noeppi_noeppi.mods.bongo.data.WinCondition;
@@ -62,6 +63,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.saveddata.SavedData;
 import net.minecraft.world.level.saveddata.SavedDataType;
 import net.minecraft.util.datafix.DataFixTypes;
+import net.neoforged.fml.ModList;
 import net.neoforged.neoforge.common.NeoForge;
 import org.moddingx.libx.util.game.ServerMessages;
 
@@ -150,6 +152,21 @@ public class Bingo extends SavedData {
          if ((Boolean)ClientConfig.addItemTooltips.get()) {
             bingo.updateTooltipPredicate();
          }
+      }
+
+      // JEI bookmarks follow the current card whenever a game is created or running (active) and are
+      // cleared once it stops. This also covers the GENERIC update sent by Bingo.activate() after
+      // /bingo create, so the bookmarks are already visible before /bingo start.
+      if (ModList.get().isLoaded("jei")) {
+         boolean show = bingo.active() && (Boolean)ClientConfig.modifyJeiBookamrks.get();
+         Set<ItemStack> stacks = new HashSet<>();
+         if (show) {
+            for (Task task : bingo.items) {
+               task.highlight().flatMap(Highlight::asItem).map(Highlight.Item::element).forEach(stacks::add);
+            }
+         }
+         // updateClient may run on the network thread (LibX PacketHandler default), JEI bookmarks must be changed on the client thread
+         mc.execute(() -> JeiIntegration.syncBookmarks(stacks));
       }
    }
 

@@ -2,7 +2,7 @@
 
 > English: [README.en.md](README.en.md)
 
-> **分支说明**：`main` 分支面向 **Minecraft 26.3 + NeoForge 26.3.0.118+ + LibX 26.3-9.0.0**，版本号 `26.3-x.y.z`（当前 `26.3-1.0.0-port.2`）。26.2 版本在 `26.2` 分支（仅严重 BUG 维护），26.1.2 版本在 `26.1.2` 分支。
+> **分支说明**：`main` 分支面向 **Minecraft 26.3 + NeoForge 26.3.0.118+ + LibX 26.3-9.0.0**，版本号 `26.3-x.y.z`（当前 `26.3-1.0.0-port.6`）。26.2 版本在 `26.2` 分支（仅严重 BUG 维护），26.1.2 版本在 `26.1.2` 分支。
 
 > **原项目（上游）**
 > - Bongo — <https://github.com/noeppi-noeppi/Bongo>
@@ -39,7 +39,7 @@ LibX 请使用官方发布版（CurseForge 文件 ID 9409485）。本仓库不�
 ## 安装
 
 1. 安装 NeoForge 26.3.0.118+。
-2. 把 `ReBongo-26.3-1.0.0-port.2.jar` 与 `LibX-26.3-9.0.0.jar` 放入 `mods`。
+2. 把 `ReBongo-26.3-1.0.0-port.6.jar` 与 `LibX-26.3-9.0.0.jar` 放入 `mods`。
    > 从 `26.2-1.0.0-port.6` 起构建产物改名为 `ReBongo-<version>.jar`。升级时请先删除旧的 `Bingo-*.jar`，避免同一个 `modId = bongo` 出现两个 jar。
 3. 客户端与服务端都需要安装。
 4. 进入游戏后由 OP 执行 `/bingo create <tasks_id> <settings_id>` 创建对局。
@@ -67,21 +67,26 @@ LibX 请使用官方发布版（CurseForge 文件 ID 9409485）。本仓库不�
 
 - 完整移植到 Minecraft 26.3 / NeoForge 26.3.0.118，API 重写见 [CHANGES.md](CHANGES.md)。
 - 新增 `TraderSpawnPatch`：短局中让流浪商人有机会刷新。
-- 上游的可选联动（Curios、MineMention、SkyblockBuilder、Waila、JEI 书签插件）以及 `CrownRenderer` 未包含在本移植源码中。
+- 已包含上游的可选联动 **Curios**（开局清空饰品栏）与 **JEI 书签**（创建/进行期间即 `/bingo create` 后就把 Bingo 卡物品写入 JEI 书签，停止对局后移除；客户端配置 `modify_jei_bookmarks`，默认开启）：
+  - 仅在装有对应 mod 时生效（Curios 需 26.3 的 17.x，JEI 需 26.3 的 31.x），未安装时行为与原版一致；
+  - JEI 书签只增删 Bongo 自己添加的条目，不会清掉玩家已有书签；JEA 进度书签因没有 26.3 版本未加入。
+- MineMention、SkyblockBuilder、Waila 以及 `CrownRenderer` 未包含在本移植源码中（MineMention 没有 NeoForge/1.21+ 版本）。
 - **存档不兼容**：mod id 与 SavedData 标识已回到 `bongo`，此前使用其它 id 的测试存档中的 Bingo 状态不会被读取，请开新世界或重新 `/bingo create`。
 
 ## 构建
 
-需要 JDK 25 与一份 NeoForge 26.3.0.118 客户端/服务端安装。示例：
+需要 JDK 25 与一份 NeoForge 26.3.0.118 客户端/服务端安装。编译 Curios / JEI 软联动还需要对应的 API jar（`CuriosJar` 可放 `libs\`，`JeiJar` 也可从 26.3 客户端 `mods` 自动探测）。示例：
 
 ```powershell
-.\build.ps1 -Version 26.3-1.0.0-port.2 `
+.\build.ps1 -Version 26.3-1.0.0-port.6 `
   -MinecraftDir "D:\minecraft\.minecraft" `
   -NeoForgeVersion "26.3" `
-  -LibXJar "D:\minecraft\.minecraft\mods\LibX-26.3-9.0.0.jar"
+  -LibXJar "D:\minecraft\.minecraft\versions\neoforge-26.3.0.118\mods\LibX-26.3-9.0.0.jar" `
+  -JeiJar "D:\minecraft\.minecraft\versions\neoforge-26.3.0.118\mods\jei-26.3-neoforge-31.25.0.136.jar" `
+  -CuriosJar ".\libs\curios-neoforge-17.0.2+26.3-api.jar"
 ```
 
-脚本会编译 `src/`、把 `res/` 与 `LICENSE` / `NOTICE` / `THIRD-PARTY-NOTICES.md` 打进 `dist/ReBongo-<version>.jar`。
+脚本会编译 `src/`、把 `res/` 与 `LICENSE` / `NOTICE` / `THIRD-PARTY-NOTICES.md` 打进 `dist/ReBongo-<version>.jar`；`libs\` 已在 `.gitignore` 中忽略，API jar 不会打包进产物。
 
 ## 许可与致谢
 

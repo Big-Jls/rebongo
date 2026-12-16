@@ -4,6 +4,8 @@ param(
     [string]$NeoForgeVersion = "26.3",
     [string]$NeoForgeFullVersion = "26.3.0.118",
     [string]$LibXJar = "",
+    [string]$JeiJar = "",
+    [string]$CuriosJar = "",
     [string]$Jdk = ""
 )
 
@@ -20,6 +22,28 @@ $jarTool = Join-Path $Jdk "bin\jar.exe"
 
 if (-not $LibXJar) { throw "Pass -LibXJar <path to LibX-26.3-9.0.0.jar>." }
 if (-not (Test-Path $LibXJar)) { throw "LibX jar not found: $LibXJar" }
+
+# 可选联动（Curios / JEI）只在编译期需要对应 API：优先用显式参数，
+# 其次在 libs\ 与 26.3 客户端 mods 目录里按文件名自动查找。
+function Resolve-OptionalJar([string]$Explicit, [string]$Pattern, [string]$ParamName) {
+    if ($Explicit) {
+        if (-not (Test-Path -LiteralPath $Explicit)) { throw "$ParamName jar not found: $Explicit" }
+        return (Resolve-Path -LiteralPath $Explicit).Path
+    }
+    $candidates = @()
+    foreach ($dir in @((Join-Path $root "libs"), (Join-Path $MinecraftDir "versions\neoforge-$NeoForgeFullVersion\mods"), (Join-Path $MinecraftDir "versions\$NeoForgeVersion\mods"))) {
+        if (Test-Path -LiteralPath $dir) {
+            $candidates += Get-ChildItem -LiteralPath $dir -File -Filter "*.jar" -ErrorAction SilentlyContinue |
+                Where-Object { $_.Name -match $Pattern -and $_.Name -notmatch '-sources\.jar$' }
+        }
+    }
+    if ($candidates.Count -eq 0) {
+        throw "Pass -$ParamName <path to optional dependency jar> (or place it in libs\)."
+    }
+    return $candidates[0].FullName
+}
+$JeiJar = Resolve-OptionalJar $JeiJar '(?i)jei.*\.jar$' 'JeiJar'
+$CuriosJar = Resolve-OptionalJar $CuriosJar '(?i)curios.*\.jar$' 'CuriosJar'
 
 $gameJar = Join-Path $MinecraftDir "versions\$NeoForgeVersion\$NeoForgeVersion.jar"
 if (-not (Test-Path $gameJar)) { throw "Minecraft/NeoForge version jar not found: $gameJar" }
@@ -40,6 +64,8 @@ Get-ChildItem (Join-Path $MinecraftDir "libraries") -Recurse -Filter *.jar -Erro
         }
     }
 $cp.Add((Resolve-Path $LibXJar).Path)
+$cp.Add($JeiJar)
+$cp.Add($CuriosJar)
 
 $sources = Get-ChildItem "$root\src" -Recurse -Filter *.java | ForEach-Object {
     $_.FullName.Replace($root + "\", "") -replace "\\", "/"
@@ -57,7 +83,7 @@ $outDir = $build -replace '\\', '/'
 [IO.File]::WriteAllText($argsFile, ('-cp "' + $cpArgs + '"' + "`r`n-encoding UTF-8`r`n-d " + $outDir + "`r`n"), $enc)
 [IO.File]::WriteAllText($srcFile, (($sources -join "`r`n") + "`r`n"), $enc)
 
-Write-Host "Compiling ($Version) ..."
+Write-Host "Compiling ($Version) ... (JEI: $JeiJar; Curios: $CuriosJar)"
 Push-Location $root
 $oldEap = $ErrorActionPreference
 $ErrorActionPreference = 'Continue'

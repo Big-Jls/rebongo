@@ -14,6 +14,7 @@ import com.google.gson.GsonBuilder;
 import io.github.noeppi_noeppi.mods.bongo.command.BingoCommands;
 import io.github.noeppi_noeppi.mods.bongo.command.arg.GameSettingsArgument;
 import io.github.noeppi_noeppi.mods.bongo.command.arg.GameTasksArgument;
+import io.github.noeppi_noeppi.mods.bongo.compat.CuriosIntegration;
 import io.github.noeppi_noeppi.mods.bongo.config.ClientConfig;
 import io.github.noeppi_noeppi.mods.bongo.config.GameplayConfig;
 import io.github.noeppi_noeppi.mods.bongo.effect.DefaultEffects;
@@ -41,6 +42,7 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
+import net.neoforged.fml.ModList;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.config.ModConfig.Type;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
@@ -100,6 +102,10 @@ public final class BingoMod extends ModX {
       NeoForge.EVENT_BUS.register(new EventListener());
       NeoForge.EVENT_BUS.register(new DefaultEffects());
       NeoForge.EVENT_BUS.addListener(BingoCommands::register);
+      if (ModList.get().isLoaded("curios")) {
+         NeoForge.EVENT_BUS.register(new CuriosIntegration());
+         logger.info("Curios integration enabled: trinkets will be cleared on game start");
+      }
    }
 
    @Nonnull

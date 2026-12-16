@@ -1,5 +1,35 @@
 # Changelog
 
+## 26.3-1.0.0-port.6 — 2026-12-16
+
+### Added
+
+- **Optional Curios integration.** When Curios (`curios`) is installed, all
+  equipped trinkets (including cosmetic slots) are cleared for each player when
+  a round starts, matching upstream Bongo behaviour. Uses the Curios 17 API
+  (`CuriosApi.getCuriosInventory` / `IDynamicStackHandler`) and is only
+  registered when Curios is present.
+- **Optional JEI bookmark integration.** When JEI (`jei`) is installed, the
+  items of the current Bingo card are written into the JEI bookmark list as
+  soon as a game is created (`/bingo create`, i.e. `active`) or running, and
+  removed again when the game stops. Every Bingo update refreshes the bookmarks
+  when the card changed (unchanged updates are skipped). Controlled by the
+  existing client config `modify_jei_bookmarks` (default `true`). Uses the
+  public JEI 31 `IBookmarkManager` API (`IJeiRuntime#getGuiRuntime`); only
+  bookmarks added by Bongo are removed again, so bookmarks created by the
+  player are kept. Advancement bookmarks are not added because JEA has no
+  26.3 build.
+- `build.ps1` accepts optional `-JeiJar` / `-CuriosJar` paths and otherwise
+  looks for them in `libs\` and the 26.3 client `mods` folder (`libs/` is
+  git-ignored). Both are only compile-time API dependencies and are not
+  bundled.
+
+### Notes
+
+- Soft dependencies only: without Curios or JEI the mod loads and behaves as
+  before. Smoke-tested on a 26.3 dedicated server both without Curios and with
+  Curios 17.0.2+26.3 installed.
+
 ## 26.3-1.0.0-port.5 — 2026-12-06
 
 ### Added
