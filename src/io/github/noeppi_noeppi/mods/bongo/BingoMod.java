@@ -15,6 +15,7 @@ import io.github.noeppi_noeppi.mods.bongo.command.BingoCommands;
 import io.github.noeppi_noeppi.mods.bongo.command.arg.GameSettingsArgument;
 import io.github.noeppi_noeppi.mods.bongo.command.arg.GameTasksArgument;
 import io.github.noeppi_noeppi.mods.bongo.compat.CuriosIntegration;
+import io.github.noeppi_noeppi.mods.bongo.compat.jei.AdvancementJeiClientEvents;
 import io.github.noeppi_noeppi.mods.bongo.config.ClientConfig;
 import io.github.noeppi_noeppi.mods.bongo.config.GameplayConfig;
 import io.github.noeppi_noeppi.mods.bongo.effect.DefaultEffects;
@@ -97,6 +98,9 @@ public final class BingoMod extends ModX {
          bus.addListener(this::registerGuiLayers);
          bus.addListener(Keybinds::registerKeyBinds);
          NeoForge.EVENT_BUS.register(Keybinds.class);
+         if (ModList.get().isLoaded("jei")) {
+            NeoForge.EVENT_BUS.register(new AdvancementJeiClientEvents());
+         }
       }
 
       NeoForge.EVENT_BUS.register(new EventListener());

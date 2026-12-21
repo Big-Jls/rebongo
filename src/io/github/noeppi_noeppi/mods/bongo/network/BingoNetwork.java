@@ -28,7 +28,7 @@ public class BingoNetwork extends NetworkX {
    }
 
    protected String getVersion() {
-      return "5";
+      return "6";
    }
 
    public void syncAdvancement(AdvancementHolder advancement) {
@@ -36,7 +36,15 @@ public class BingoNetwork extends NetworkX {
          .display()
          .ifPresent(
             display -> PacketDistributor.sendToAllPlayers(
-               new AdvancementInfoUpdateMessage(advancement.id(), display.icon().create(), display.title()), new CustomPacketPayload[0]
+               new AdvancementInfoUpdateMessage(
+                  advancement.id(),
+                  display.icon().create(),
+                  display.title(),
+                  display.description(),
+                  advancement.value().parent(),
+                  display.type()
+               ),
+               new CustomPacketPayload[0]
             )
          );
    }
@@ -46,7 +54,16 @@ public class BingoNetwork extends NetworkX {
          .display()
          .ifPresent(
             display -> PacketDistributor.sendToPlayer(
-               player, new AdvancementInfoUpdateMessage(advancement.id(), display.icon().create(), display.title()), new CustomPacketPayload[0]
+               player,
+               new AdvancementInfoUpdateMessage(
+                  advancement.id(),
+                  display.icon().create(),
+                  display.title(),
+                  display.description(),
+                  advancement.value().parent(),
+                  display.type()
+               ),
+               new CustomPacketPayload[0]
             )
          );
    }

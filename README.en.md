@@ -1,6 +1,6 @@
 # ReBongo — Unofficial NeoForge 26.3 Port of Bongo
 
-> **Branch note**: the `main` branch targets **Minecraft 26.3 + NeoForge 26.3.0.118+ + LibX 26.3-9.0.0**, versioned `26.3-x.y.z` (currently `26.3-1.0.0-port.6`). The 26.2 version lives on the `26.2` branch (critical fixes only) and 26.1.2 on the `26.1.2` branch.
+> **Branch note**: the `main` branch targets **Minecraft 26.3 + NeoForge 26.3.0.118+ + LibX 26.3-9.0.0**, versioned `26.3-x.y.z` (currently `26.3-1.0.0-port.7`). The 26.2 version lives on the `26.2` branch (critical fixes only) and 26.1.2 on the `26.1.2` branch.
 
 > **Upstream projects**
 > - Bongo — <https://github.com/noeppi-noeppi/Bongo>
@@ -37,7 +37,7 @@ Use the official LibX release (CurseForge file ID 9409485). This repository does
 ## Installation
 
 1. Install NeoForge 26.3.0.118+.
-2. Put `ReBongo-26.3-1.0.0-port.6.jar` and `LibX-26.3-9.0.0.jar` into `mods`.
+2. Put `ReBongo-26.3-1.0.0-port.7.jar` and `LibX-26.3-9.0.0.jar` into `mods`.
    > Since `26.2-1.0.0-port.6` the artifact is named `ReBongo-<version>.jar`. Remove old `Bingo-*.jar` files when upgrading, otherwise the same `modId = bongo` will be loaded twice.
 3. Install on both client and server.
 4. In game, an operator runs `/bingo create <tasks_id> <settings_id>` to create a game.
@@ -65,9 +65,10 @@ The default key **Y** expands the whole Bingo card; its size and position can be
 
 - Fully ported to Minecraft 26.3 / NeoForge 26.3.0.118; API changes are documented in [CHANGES.md](CHANGES.md).
 - Added `TraderSpawnPatch` so wandering traders can spawn during short rounds.
-- The upstream optional integrations **Curios** (clears equipped trinkets on game start) and **JEI bookmarks** (puts Bingo card items into the JEI bookmark list as soon as the game is created with `/bingo create` and while it is running, removing them when the game stops; controlled by the client config `modify_jei_bookmarks`, default `true`) are included:
+- The upstream optional integrations **Curios** (clears equipped trinkets on game start) and **JEI bookmarks** (puts Bingo card items and advancement tasks into the JEI bookmark list as soon as the game is created with `/bingo create` and while it is running, removing them when the game stops; controlled by the client config `modify_jei_bookmarks`, default `true`) are included:
   - They only activate when the corresponding mod is installed (Curios 17.x for 26.3, JEI 31.x for 26.3); without them the mod behaves exactly as before.
-  - The JEI integration only adds/removes bookmarks created by Bongo itself, so player-created bookmarks are kept. JEA advancement bookmarks are not added because JEA has no 26.3 build.
+  - The JEI integration only adds/removes bookmarks created by Bongo itself, so player-created bookmarks are kept.
+  - Advancement tasks no longer need JEA: bookmarks show the advancement icon, and clicking one opens a JEI page with the title, the vanilla description (how to complete), the parent advancement and the player's completion state (completed / partially completed / not completed). The server syncs icon, title, description, parent and frame type with the advancement tasks, so hidden advancements work too.
 - MineMention, SkyblockBuilder, Waila and `CrownRenderer` are not included in this port (MineMention has no NeoForge/1.21+ release).
 - **World saves are not compatible**: the mod id and SavedData identifiers are back to `bongo`, so Bingo state from test worlds that used another id will not be read. Start a new world or run `/bingo create` again.
 
@@ -76,7 +77,7 @@ The default key **Y** expands the whole Bingo card; its size and position can be
 Requires JDK 25 and a NeoForge 26.3.0.118 client/server installation. Compiling the optional Curios / JEI integrations also requires the corresponding API jars (`CuriosJar` can be placed in `libs\`; `JeiJar` is also auto-detected from the 26.3 client `mods` folder). Example:
 
 ```powershell
-.\build.ps1 -Version 26.3-1.0.0-port.6 `
+.\build.ps1 -Version 26.3-1.0.0-port.7 `
   -MinecraftDir "D:\minecraft\.minecraft" `
   -NeoForgeVersion "26.3" `
   -LibXJar "D:\minecraft\.minecraft\versions\neoforge-26.3.0.118\mods\LibX-26.3-9.0.0.jar" `

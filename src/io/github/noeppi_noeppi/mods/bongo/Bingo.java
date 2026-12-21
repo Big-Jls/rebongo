@@ -160,13 +160,17 @@ public class Bingo extends SavedData {
       if (ModList.get().isLoaded("jei")) {
          boolean show = bingo.active() && (Boolean)ClientConfig.modifyJeiBookamrks.get();
          Set<ItemStack> stacks = new HashSet<>();
+         Set<Identifier> advancements = new HashSet<>();
          if (show) {
             for (Task task : bingo.items) {
-               task.highlight().flatMap(Highlight::asItem).map(Highlight.Item::element).forEach(stacks::add);
+               task.highlight().forEach(highlight -> {
+                  highlight.asItem().forEach(item -> stacks.add(item.element()));
+                  highlight.asAdvancement().forEach(advancement -> advancements.add(advancement.element()));
+               });
             }
          }
          // updateClient may run on the network thread (LibX PacketHandler default), JEI bookmarks must be changed on the client thread
-         mc.execute(() -> JeiIntegration.syncBookmarks(stacks));
+         mc.execute(() -> JeiIntegration.syncBookmarks(stacks, advancements));
       }
    }
 

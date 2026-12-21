@@ -1,5 +1,25 @@
 # Changelog
 
+## 26.3-1.0.0-port.7 — 2026-12-21
+
+### Added
+
+- **Built-in JEI advancement integration (no JEA required).** JEI now gets a
+  `bongo:advancement` ingredient and recipe category. Every advancement known to
+  the client (vanilla visible advancements plus card advancements pushed by the
+  server, including hidden ones) is listed in JEI; the page shows the icon, title,
+  vanilla description ("how to complete"), parent advancement and the local
+  player's completion state. The Bingo card's advancement tasks are written into
+  the JEI bookmark list alongside item tasks and removed when the game stops.
+  `AdvancementInfoUpdateMessage` now also carries description, parent and frame
+  type (network protocol version `5` → `6`).
+- **JEI card bookmarks are cleaned up across worlds.** Bongo now removes its own
+  bookmarks when leaving a world / when the JEI runtime stops, and remembers the
+  bookmarks it added in `config/bongo-jei-bookmarks.json` (client config folder).
+  Because JEI stores bookmarks per world name, a new world reusing the name of a
+  deleted world could load old bookmarks; such left-overs added by Bongo are now
+  removed on the next start, while player-created bookmarks are kept.
+
 ## 26.3-1.0.0-port.6 — 2026-12-16
 
 ### Added
