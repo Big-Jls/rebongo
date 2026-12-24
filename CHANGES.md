@@ -42,6 +42,15 @@
   `Item.TooltipContext` and `Player`), Curios 18 API jars for 26.4.
 - Added `bongo.command.argument.enum.invalid` to `en_us.json` / `zh_cn.json` for the
   invalid enum value message of `/bingo join <team>`.
+- **Difficulty data (`bingo_tasks/hard.json`) is now a superset of easy and normal.**
+  Hard gained all items that were only in easy/normal (+499 → 1264 items), the 9 missing
+  basic overworld biomes (+9 → 67), the 12 missing common entities (+12 → 90) and
+  `husbandry/axolotl_in_a_bucket` (+1 → 122 advancements; all non-root advancements).
+  Newly added simple/common entries use low hard weights (items: source weight ≥25 → 5,
+  20–24 → 6, 15–19 → 8, 10–14 → 10, ≤9 → 12; simple biomes 5–8; common mobs 5–6;
+  axolotl advancement 5) so trivial tasks rarely appear in hard. Existing hard weights
+  are unchanged. `the_void`, `giant` and the 5 root advancements are still not in any set
+  (unobtainable / removed on purpose).
 
 ## 26.3-1.0.0-port.7 — 2026-12-21
 
