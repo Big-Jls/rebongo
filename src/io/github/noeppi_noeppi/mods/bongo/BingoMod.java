@@ -19,6 +19,7 @@ import io.github.noeppi_noeppi.mods.bongo.command.BingoCommands;
 import io.github.noeppi_noeppi.mods.bongo.command.arg.GameSettingsArgument;
 import io.github.noeppi_noeppi.mods.bongo.command.arg.GameTasksArgument;
 import io.github.noeppi_noeppi.mods.bongo.compat.ModBase;
+import io.github.noeppi_noeppi.mods.bongo.compat.command.EnumArgument;
 import io.github.noeppi_noeppi.mods.bongo.compat.util.ClientTickHandler;
 import io.github.noeppi_noeppi.mods.bongo.compat.jei.AdvancementJeiClientEvents;
 import io.github.noeppi_noeppi.mods.bongo.compat.CuriosIntegration;
@@ -145,5 +146,6 @@ public final class BingoMod extends ModBase {
       // 26.4: command argument types are SerializableArgument.Type instances registered in COMMAND_ARGUMENT_TYPE
       event.register(Registries.COMMAND_ARGUMENT_TYPE, this.id("tasks"), () -> GameTasksArgument.TYPE);
       event.register(Registries.COMMAND_ARGUMENT_TYPE, this.id("settings"), () -> GameSettingsArgument.TYPE);
+      event.register(Registries.COMMAND_ARGUMENT_TYPE, this.id("enum"), () -> EnumArgument.TYPE);
    }
 }
