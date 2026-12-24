@@ -168,7 +168,7 @@ public class DefaultEffects {
                player.connection
                   .send(
                      new ClientboundSoundPacket(
-                        Util.sound(SoundEvents.UI_TOAST_CHALLENGE_COMPLETE), SoundSource.MASTER, player.getX(), player.getY(), player.getZ(), 1.2F, 1.0F, 0L
+                        Util.sound(SoundEvents.UI_TOAST_CHALLENGE_COMPLETE.value()), SoundSource.MASTER, player.getX(), player.getY(), player.getZ(), 1.2F, 1.0F, 0L
                      )
                   );
                if (leaderboard != null) {

@@ -20,7 +20,6 @@ import io.github.noeppi_noeppi.mods.bongo.util.ItemRenderUtil;
 import io.github.noeppi_noeppi.mods.bongo.util.Util;
 import java.util.ArrayList;
 import java.util.List;
-import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.resources.language.I18n;
@@ -28,9 +27,9 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.world.item.DyeColor;
-import net.neoforged.neoforge.client.gui.GuiLayer;
+import net.neoforged.neoforge.client.gui.HudLayer;
 
-public class RenderOverlay implements GuiLayer {
+public class RenderOverlay implements HudLayer {
    public static RenderOverlay INSTANCE = new RenderOverlay();
    public static final Identifier BINGO_TEXTURE = Identifier.fromNamespaceAndPath(BingoMod.getInstance().modid, "textures/overlay/bingo.png");
    public static final Identifier BINGO_SLOTS_TEXTURE = Identifier.fromNamespaceAndPath(BingoMod.getInstance().modid, "textures/overlay/bingo_slots.png");
@@ -69,7 +68,7 @@ public class RenderOverlay implements GuiLayer {
    private RenderOverlay() {
    }
 
-   public void render(GuiGraphicsExtractor graphics, DeltaTracker deltaTracker) {
+   public void render(GuiGraphicsExtractor graphics) {
       Minecraft mc = Minecraft.getInstance();
       if (mc.level != null && mc.player != null) {
          Bingo bingo = Bingo.get(mc.level);
@@ -107,7 +106,7 @@ public class RenderOverlay implements GuiLayer {
 
                   for (DyeColor dc : DyeColor.values()) {
                      if (!bingo.getTeam(dc).isEmpty() && bingo.getTeam(dc).completion().has(slot)) {
-                        colorCodes.add(dc.getTextColor());
+                        colorCodes.add(Util.dyeTextColor(dc));
                      }
                   }
 

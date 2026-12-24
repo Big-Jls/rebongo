@@ -1,17 +1,17 @@
-# ReBongo — Bongo 的非官方 NeoForge 26.3 移植
+# ReBongo — Bongo 的非官方 NeoForge 26.4 移植
 
 > English: [README.en.md](README.en.md)
 
-> **分支说明**：`main` 分支面向 **Minecraft 26.3 + NeoForge 26.3.0.118+ + LibX 26.3-9.0.0**，版本号 `26.3-x.y.z`（当前 `26.3-1.0.0-port.7`）。26.2 版本在 `26.2` 分支（仅严重 BUG 维护），26.1.2 版本在 `26.1.2` 分支。
+> **分支说明**：`main` 分支面向 **Minecraft 26.4.1 + NeoForge 26.4.1.3-beta+（26.4 全系 beta）**，版本号 `26.4-x.y.z`（当前 `26.4-1.0.0-port.1`）。**26.4 起不再需要 LibX**（原 LibX 依赖面由内置兼容层接管）。26.3 版本在 `26.3` 分支，26.2 / 26.1.2 版本在对应分支（仅严重 BUG 维护）。
 
 > **原项目（上游）**
 > - Bongo — <https://github.com/noeppi-noeppi/Bongo>
 > - BingoLobby — <https://github.com/noeppi-noeppi/BingoLobby>
-> - LibX — <https://github.com/ModdingX/LibX>
+> - LibX — <https://github.com/ModdingX/LibX>（26.4 起不再作为依赖）
 >
 > **非官方项目**：这是社区维护的移植版，不是官方发布，与原作者 **noeppi_noeppi** 没有隶属关系，也未获其背书或赞助。原项目为 **Bongo**（mcmod 分类「宾果游戏」）。
 >
-> **许可**：Apache License 2.0。部分素材/代码来自 Botania，遵循 [Botania License](https://botaniamod.net/license.php)，详见 [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md)。
+> **许可**：Apache License 2.0。部分素材/代码来自 Botania，遵循 [Botania License](https://botaniamod.net/license.php)，详见 [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md)。内置兼容层部分代码改写自 LibX（ModdingX，Apache License 2.0）。
 >
 > **源码**：本仓库即完整源码。按 Botania License 的 Copyleft 条款，本项目保持开源、允许再分发与修改，并且免费分发。
 
@@ -19,7 +19,7 @@
 
 Bongo 是一个多人宾果小游戏：玩家组队，在 Bingo Card 上完成任务（收集物品、完成进度、击杀实体、前往群系等），率先完成一行、一列或对角线的 5 个任务即获胜。
 
-本仓库把 Forge / Minecraft 1.20.1 时代的 Bongo 代码移植到 **Minecraft 26.3 / NeoForge**，并保留上游的 mod id 与命名空间：
+本仓库把 Forge / Minecraft 1.20.1 时代的 Bongo 代码移植到 **Minecraft 26.4 / NeoForge**，并保留上游的 mod id 与命名空间：
 
 - `modId = bongo`
 - 资源命名空间 `assets/bongo`、`data/bongo`
@@ -29,18 +29,17 @@ Bongo 是一个多人宾果小游戏：玩家组队，在 Bingo Card 上完成�
 
 | 依赖 | 版本 |
 |---|---|
-| Minecraft | 26.3 |
-| NeoForge | 26.3.0.118 或更高 |
+| Minecraft | 26.4.1 |
+| NeoForge | 26.4.1.3-beta 或更高（26.4 全系 beta） |
 | Java | 25 |
-| LibX | **26.3-9.0.0**（官方版，必需，客户端与服务端都要装） |
 
-LibX 请使用官方发布版（CurseForge 文件 ID 9409485）。本仓库不附带、也不发布 LibX。
+**不再需要 LibX**。26.3 及更早版本仍需要各自的 LibX；26.4 版本已把用到的少量 LibX 接口替换为内置兼容层（见「与上游的差异」）。
 
 ## 安装
 
-1. 安装 NeoForge 26.3.0.118+。
-2. 把 `ReBongo-26.3-1.0.0-port.7.jar` 与 `LibX-26.3-9.0.0.jar` 放入 `mods`。
-   > 从 `26.2-1.0.0-port.6` 起构建产物改名为 `ReBongo-<version>.jar`。升级时请先删除旧的 `Bingo-*.jar`，避免同一个 `modId = bongo` 出现两个 jar。
+1. 安装 NeoForge 26.4.1.3-beta+。
+2. 把 `ReBongo-26.4-1.0.0-port.1.jar` 放入 `mods`。
+   > 从 `26.2-1.0.0-port.6` 起构建产物改名为 `ReBongo-<version>.jar`。升级时请先删除旧的 `Bingo-*.jar` 与旧版本 `ReBongo-*.jar`，避免同一个 `modId = bongo` 出现两个 jar；**26.4 起无需再安装 `LibX-*.jar`**。
 3. 客户端与服务端都需要安装。
 4. 进入游戏后由 OP 执行 `/bingo create <tasks_id> <settings_id>` 创建对局。
 
@@ -65,10 +64,12 @@ LibX 请使用官方发布版（CurseForge 文件 ID 9409485）。本仓库不�
 
 ## 与上游的差异
 
-- 完整移植到 Minecraft 26.3 / NeoForge 26.3.0.118，API 重写见 [CHANGES.md](CHANGES.md)。
+- 完整移植到 Minecraft 26.4.1 / NeoForge 26.4.1.3-beta，API 重写见 [CHANGES.md](CHANGES.md)。
+- **不再依赖 LibX**：ReBongo 只用到 LibX 的入口基类、网络注册、少量 Codec/数据加载/工具方法，26.4 起由 `compat/` 下的内置兼容层提供（`ModBase`、`NetworkBase`/`PacketHandler`、`MoreCodecs`/`CodecHelper`/`MoreStreamCodecs`、`DataLoader`、`EnumArgument`、`CachedValue` 等）；不再需要安装 LibX 前置，升级也不再受 LibX 发布节奏阻塞。
+- 适配 26.4 破坏性变更：命令参数改为 `SerializableArgument` 体系（`/bingo tasks`、`/bingo settings` 两个参数与队伍颜色参数），HUD 层改为 `HudLayer` / `RegisterHudLayersEvent`，GUI 渲染管线改为 `GuiPipeline.TEXTURED`。
 - 新增 `TraderSpawnPatch`：短局中让流浪商人有机会刷新。
 - 已包含上游的可选联动 **Curios**（开局清空饰品栏）与 **JEI 联动**（创建/进行期间即 `/bingo create` 后就把 Bingo 卡上的物品与进度任务写入 JEI 书签，停止对局后移除；客户端配置 `modify_jei_bookmarks`，默认开启）：
-  - 仅在装有对应 mod 时生效（Curios 需 26.3 的 17.x，JEI 需 26.3 的 31.x），未安装时行为与原版一致；
+  - 仅在装有对应 mod 时生效（Curios 需 26.4 的 18.x，JEI 需 26.4 的 32.x），未安装时行为与原版一致；
   - JEI 书签只增删 Bongo 自己添加的条目，不会清掉玩家已有书签；
   - 进度任务不再依赖 JEA：书签栏显示进度图标，点击即可在 JEI 打开进度页查看标题、原版描述（完成方式）、前置进度与当前完成状态（已完成 / 部分完成 / 未完成）；服务端随进度任务同步图标、标题、描述、前置与框类型，隐藏进度同样可用。
 - MineMention、SkyblockBuilder、Waila 以及 `CrownRenderer` 未包含在本移植源码中（MineMention 没有 NeoForge/1.21+ 版本）。
@@ -76,15 +77,15 @@ LibX 请使用官方发布版（CurseForge 文件 ID 9409485）。本仓库不�
 
 ## 构建
 
-需要 JDK 25 与一份 NeoForge 26.3.0.118 客户端/服务端安装。编译 Curios / JEI 软联动还需要对应的 API jar（`CuriosJar` 可放 `libs\`，`JeiJar` 也可从 26.3 客户端 `mods` 自动探测）。示例：
+需要 JDK 25 与一份 NeoForge 26.4.1.3-beta 客户端/服务端安装。编译 Curios / JEI 软联动还需要对应的 API jar（`CuriosJar` 可放 `libs\`，`JeiJar` 也可从 26.4 客户端 `mods` 自动探测）。示例：
 
 ```powershell
-.\build.ps1 -Version 26.3-1.0.0-port.7 `
+.\build.ps1 -Version 26.4-1.0.0-port.1 `
   -MinecraftDir "D:\minecraft\.minecraft" `
-  -NeoForgeVersion "26.3" `
-  -LibXJar "D:\minecraft\.minecraft\versions\neoforge-26.3.0.118\mods\LibX-26.3-9.0.0.jar" `
-  -JeiJar "D:\minecraft\.minecraft\versions\neoforge-26.3.0.118\mods\jei-26.3-neoforge-31.25.0.136.jar" `
-  -CuriosJar ".\libs\curios-neoforge-17.0.2+26.3-api.jar"
+  -NeoForgeVersion "26.4.1" `
+  -NeoForgeFullVersion "26.4.1.3-beta" `
+  -JeiJar ".\libs\jei-26.4.1-neoforge-32.5.0.18.jar" `
+  -CuriosJar ".\libs\curios-neoforge-18.0.0-beta.2+26.4-api.jar"
 ```
 
 脚本会编译 `src/`、把 `res/` 与 `LICENSE` / `NOTICE` / `THIRD-PARTY-NOTICES.md` 打进 `dist/ReBongo-<version>.jar`；`libs\` 已在 `.gitignore` 中忽略，API jar 不会打包进产物。
@@ -94,7 +95,7 @@ LibX 请使用官方发布版（CurseForge 文件 ID 9409485）。本仓库不�
 - 原作品 **Bongo**：作者 **noeppi_noeppi**，Apache License 2.0 — https://github.com/noeppi-noeppi/Bongo
 - Botania 素材/代码：**Vazkii 与 Botania 作者**，Botania License；本项目已注明修改，保持开源与免费分发
 - 任务/设置内容：**CastCrafter**（随上游项目提供，位于 `data/castbingo`）
-- 依赖 **LibX**：**ModdingX（MelanX、noeppi_noeppi）**，Apache License 2.0
+- 内置兼容层：部分改写自 **LibX**（**ModdingX（MelanX、noeppi_noeppi）**，Apache License 2.0），已在源码文件头与 NOTICE 中注明；26.4 起不再分发或依赖 LibX
 
 本移植版维护：**Big_Jls**；移植协助：**DeepSeek-v4.1-Flash-1017**。
 

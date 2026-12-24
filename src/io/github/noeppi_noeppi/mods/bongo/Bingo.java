@@ -65,7 +65,7 @@ import net.minecraft.world.level.saveddata.SavedDataType;
 import net.minecraft.util.datafix.DataFixTypes;
 import net.neoforged.fml.ModList;
 import net.neoforged.neoforge.common.NeoForge;
-import org.moddingx.libx.util.game.ServerMessages;
+import io.github.noeppi_noeppi.mods.bongo.compat.util.ServerMessages;
 
 public class Bingo extends SavedData {
    public static final String ID = BingoMod.getInstance().modid;

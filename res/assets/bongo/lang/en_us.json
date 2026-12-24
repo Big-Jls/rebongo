@@ -103,5 +103,6 @@
   "bongo.wc.bongo.lock": "Claim mode",
   "bongo.draw": "Draw",
   "bongo.win": " won",
-  "bongo.winplayers": " won. Players:"
+  "bongo.winplayers": " won. Players:",
+  "bongo.command.argument.enum.invalid": "Invalid value '%s' for %s"
 }

@@ -10,10 +10,9 @@
 package io.github.noeppi_noeppi.mods.bongo.data.settings;
 
 import com.mojang.serialization.Codec;
-import io.github.noeppi_noeppi.mods.bongo.BingoMod;
-import org.moddingx.libx.annotation.api.Codecs;
+import io.github.noeppi_noeppi.mods.bongo.BingoMod$;
 
 public record ServerSettings(boolean preventJoiningDuringGame) {
-   public static final Codec<ServerSettings> CODEC = Codecs.get(BingoMod.class, ServerSettings.class);
+   public static final Codec<ServerSettings> CODEC = BingoMod$.codec(ServerSettings.class);
    public static final ServerSettings DEFAULT = new ServerSettings(true);
 }

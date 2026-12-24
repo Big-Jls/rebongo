@@ -19,7 +19,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import javax.annotation.Nullable;
-import org.moddingx.libx.codec.CodecHelper;
+import io.github.noeppi_noeppi.mods.bongo.compat.codec.CodecHelper;
 
 public class TaskTypes {
    public static final Codec<TaskType<?>> CODEC = Codec.STRING

@@ -1,9 +1,8 @@
 param(
-    [string]$Version = "26.3-1.0.0-port.1",
+    [string]$Version = "26.4-1.0.0-port.1",
     [string]$MinecraftDir = "D:\minecraft\.minecraft",
-    [string]$NeoForgeVersion = "26.3",
-    [string]$NeoForgeFullVersion = "26.3.0.118",
-    [string]$LibXJar = "",
+    [string]$NeoForgeVersion = "26.4.1",
+    [string]$NeoForgeFullVersion = "26.4.1.3-beta",
     [string]$JeiJar = "",
     [string]$CuriosJar = "",
     [string]$Jdk = ""
@@ -20,11 +19,9 @@ if (-not $Jdk) {
 $javac = Join-Path $Jdk "bin\javac.exe"
 $jarTool = Join-Path $Jdk "bin\jar.exe"
 
-if (-not $LibXJar) { throw "Pass -LibXJar <path to LibX-26.3-9.0.0.jar>." }
-if (-not (Test-Path $LibXJar)) { throw "LibX jar not found: $LibXJar" }
-
+# 26.4 起 ReBongo 不再依赖 LibX（自研兼容层）。
 # 可选联动（Curios / JEI）只在编译期需要对应 API：优先用显式参数，
-# 其次在 libs\ 与 26.3 客户端 mods 目录里按文件名自动查找。
+# 其次在 libs\ 与当前版本客户端 mods 目录里按文件名自动查找。
 function Resolve-OptionalJar([string]$Explicit, [string]$Pattern, [string]$ParamName) {
     if ($Explicit) {
         if (-not (Test-Path -LiteralPath $Explicit)) { throw "$ParamName jar not found: $Explicit" }
@@ -48,10 +45,9 @@ $CuriosJar = Resolve-OptionalJar $CuriosJar '(?i)curios.*\.jar$' 'CuriosJar'
 $gameJar = Join-Path $MinecraftDir "versions\$NeoForgeVersion\$NeoForgeVersion.jar"
 if (-not (Test-Path $gameJar)) { throw "Minecraft/NeoForge version jar not found: $gameJar" }
 
-# Classpath: game jar + NeoForge universal + all Maven libraries + LibX
+# Classpath: game jar + NeoForge universal + all Maven libraries (26.4 uses FancyModLoader 13)
 $cp = New-Object System.Collections.Generic.List[string]
-# Prefer the NeoForge-patched client jar so patched methods such as
-# ArgumentTypeInfos.registerByClass are visible at compile time.
+# Prefer the NeoForge-patched client jar so patched members are visible at compile time.
 $patched = Join-Path $MinecraftDir "libraries\net\neoforged\minecraft-client-patched\$NeoForgeFullVersion\minecraft-client-patched-$NeoForgeFullVersion.jar"
 if (Test-Path $patched) { $cp.Add($patched) }
 $cp.Add($gameJar)
@@ -59,11 +55,10 @@ $universal = Join-Path $MinecraftDir "libraries\net\neoforged\neoforge\$NeoForge
 if (Test-Path $universal) { $cp.Add($universal) }
 Get-ChildItem (Join-Path $MinecraftDir "libraries") -Recurse -Filter *.jar -ErrorAction SilentlyContinue |
     ForEach-Object {
-        if (($_.FullName -ne $gameJar) -and ($_.FullName -ne $patched) -and ($_.FullName -notmatch '\\26\.[0-9]+([\.\\-])') -and ($_.FullName -notmatch '\\minecraft-server-patched\\') -and ($_.FullName -notmatch '\\minecraft-client-patched\\') -and ($_.FullName -notmatch '\\fancymodloader\\loader\\1[01]\.')) {
+        if (($_.FullName -ne $gameJar) -and ($_.FullName -ne $patched) -and ($_.FullName -notmatch '\\26\.[0-9]+([\.\\-])') -and ($_.FullName -notmatch '\\minecraft-server-patched\\') -and ($_.FullName -notmatch '\\minecraft-client-patched\\') -and ($_.FullName -notmatch '\\fancymodloader\\loader\\1[0-2]\.')) {
             $cp.Add($_.FullName)
         }
     }
-$cp.Add((Resolve-Path $LibXJar).Path)
 $cp.Add($JeiJar)
 $cp.Add($CuriosJar)
 

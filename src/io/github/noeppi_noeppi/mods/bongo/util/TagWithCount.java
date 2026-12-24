@@ -10,7 +10,8 @@
 package io.github.noeppi_noeppi.mods.bongo.util;
 
 import com.mojang.serialization.Codec;
-import io.github.noeppi_noeppi.mods.bongo.BingoMod;
+import io.github.noeppi_noeppi.mods.bongo.BingoMod$;
+import io.github.noeppi_noeppi.mods.bongo.compat.util.CachedValue;
 import java.util.List;
 import java.util.Objects;
 import java.util.function.Predicate;
@@ -21,12 +22,10 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
-import org.moddingx.libx.annotation.api.Codecs;
-import org.moddingx.libx.util.lazy.CachedValue;
 
 public final class TagWithCount {
    private static final Registry<Item> ITEMS = BuiltInRegistries.ITEM;
-   public static final Codec<TagWithCount> CODEC = Codecs.get(BingoMod.class, TagWithCount.class);
+   public static final Codec<TagWithCount> CODEC = BingoMod$.codec(TagWithCount.class);
    private final Identifier id;
    private final TagKey<Item> key;
    private final CachedValue<Predicate<Item>> contains;

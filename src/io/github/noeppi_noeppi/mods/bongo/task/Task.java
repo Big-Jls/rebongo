@@ -34,9 +34,8 @@ import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.util.Unit;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
-import org.moddingx.libx.codec.CodecHelper;
-import org.moddingx.libx.codec.MoreCodecs;
-import org.moddingx.libx.render.RenderHelper;
+import io.github.noeppi_noeppi.mods.bongo.compat.codec.CodecHelper;
+import io.github.noeppi_noeppi.mods.bongo.compat.codec.MoreCodecs;
 
 public class Task {
    public static Task EMPTY = new Task(Task.TaskContent.EMPTY, Task.TaskExtension.EMPTY);
@@ -123,7 +122,6 @@ public class Task {
       if (tex == null) {
          ((TaskType<Object>)this.content.type).renderSlotContent(mc, graphics, this.content.element, bigBongo);
       } else {
-         RenderHelper.resetColor();
          ItemRenderUtil.blit(graphics, tex, -1, -1, 0, 0, 18, 18, 18, 18);
       }
    }

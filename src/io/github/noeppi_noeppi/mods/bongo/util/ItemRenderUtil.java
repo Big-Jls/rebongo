@@ -11,13 +11,13 @@ package io.github.noeppi_noeppi.mods.bongo.util;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
 
 public class ItemRenderUtil {
    public static void blit(GuiGraphicsExtractor graphics, Identifier texture, int x, int y, int u, int v, int width, int height, int texWidth, int texHeight) {
-      graphics.blit(RenderPipelines.GUI_TEXTURED, texture, x, y, u, v, width, height, texWidth, texHeight);
+      graphics.blit(GuiPipeline.TEXTURED, texture, x, y, u, v, width, height, texWidth, texHeight);
    }
 
    public static void renderItem(GuiGraphicsExtractor graphics, ItemStack stack, boolean includeAmount) {

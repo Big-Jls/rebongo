@@ -15,7 +15,7 @@ import com.mojang.serialization.Codec;
 import io.github.noeppi_noeppi.mods.bongo.task.Task;
 import io.github.noeppi_noeppi.mods.bongo.util.Util;
 import java.util.stream.Stream;
-import org.moddingx.libx.codec.MoreCodecs;
+import io.github.noeppi_noeppi.mods.bongo.compat.codec.MoreCodecs;
 
 public sealed interface WeightedTaskProvider permits WeightedTask, WeightedGroup {
    Codec<WeightedTaskProvider> CODEC = MoreCodecs.lazy(

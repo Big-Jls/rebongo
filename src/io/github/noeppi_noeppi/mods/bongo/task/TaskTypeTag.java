@@ -24,6 +24,7 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.Style;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.FormattedCharSequence;
@@ -33,9 +34,8 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.ItemLike;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
-import org.moddingx.libx.render.ClientTickHandler;
-import org.moddingx.libx.util.Misc;
-import org.moddingx.libx.util.game.ComponentUtil;
+import io.github.noeppi_noeppi.mods.bongo.compat.util.ClientTickHandler;
+import io.github.noeppi_noeppi.mods.bongo.compat.util.ComponentUtil;
 
 public class TaskTypeTag implements TaskType<TagWithCount> {
    public static final TaskTypeTag INSTANCE = new TaskTypeTag();
@@ -76,7 +76,7 @@ public class TaskTypeTag implements TaskType<TagWithCount> {
    }
 
    public void validate(TagWithCount element, MinecraftServer server) {
-      if (!element.getId().equals(Misc.MISSINGNO)) {
+      if (!element.getId().equals(Identifier.withDefaultNamespace("missingno"))) {
          if (BuiltInRegistries.ITEM.getTags().noneMatch(tagValue -> tagValue.key().equals(element.getKey()))) {
             throw new IllegalStateException("Unknown tag: " + element.getId());
          }

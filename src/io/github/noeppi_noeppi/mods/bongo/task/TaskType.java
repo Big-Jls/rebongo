@@ -22,7 +22,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.FormattedCharSequence;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
-import org.moddingx.libx.util.game.ComponentUtil;
+import io.github.noeppi_noeppi.mods.bongo.compat.util.ComponentUtil;
 
 public interface TaskType<T> {
    String id();

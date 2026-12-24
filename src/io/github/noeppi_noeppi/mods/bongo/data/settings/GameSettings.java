@@ -16,6 +16,10 @@ import com.mojang.serialization.Dynamic;
 import com.mojang.serialization.JsonOps;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import io.github.noeppi_noeppi.mods.bongo.BingoMod;
+import io.github.noeppi_noeppi.mods.bongo.BingoMod$;
+import io.github.noeppi_noeppi.mods.bongo.compat.codec.MoreCodecs;
+import io.github.noeppi_noeppi.mods.bongo.compat.datapack.DataLoader;
+import io.github.noeppi_noeppi.mods.bongo.compat.util.CachedValue;
 import io.github.noeppi_noeppi.mods.bongo.util.DynamicUtil;
 import java.io.IOException;
 import java.util.HashSet;
@@ -25,13 +29,9 @@ import java.util.NoSuchElementException;
 import java.util.Set;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.resources.ResourceManager;
-import org.moddingx.libx.annotation.api.Codecs;
-import org.moddingx.libx.codec.MoreCodecs;
-import org.moddingx.libx.datapack.DataLoader;
-import org.moddingx.libx.util.lazy.CachedValue;
 
 public record GameSettings(PlaySettings game, LevelSettings level, EquipmentSettings equipment, ServerSettings server) {
-   public static final Codec<GameSettings> CODEC = Codecs.get(BingoMod.class, GameSettings.class);
+   public static final Codec<GameSettings> CODEC = BingoMod$.codec(GameSettings.class);
    public static final Identifier DEFAULT_ID = BingoMod.getInstance().id("default");
    public static final GameSettings DEFAULT = new GameSettings(PlaySettings.DEFAULT, LevelSettings.DEFAULT, EquipmentSettings.DEFAULT, ServerSettings.DEFAULT);
    private static Map<Identifier, Dynamic<JsonElement>> GAME_SETTINGS = Map.of();

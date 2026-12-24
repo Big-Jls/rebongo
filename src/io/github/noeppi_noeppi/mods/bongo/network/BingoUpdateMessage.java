@@ -18,8 +18,8 @@ import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload.Type;
 import net.minecraft.resources.Identifier;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
-import org.moddingx.libx.codec.MoreStreamCodecs;
-import org.moddingx.libx.network.PacketHandler;
+import io.github.noeppi_noeppi.mods.bongo.compat.codec.MoreStreamCodecs;
+import io.github.noeppi_noeppi.mods.bongo.compat.network.PacketHandler;
 
 public record BingoUpdateMessage(CompoundTag data, BingoMessageType bongoMessageType) implements CustomPacketPayload {
    public static final Type<BingoUpdateMessage> TYPE = new Type(Identifier.fromNamespaceAndPath("bongo", "update"));

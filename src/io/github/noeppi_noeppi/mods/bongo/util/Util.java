@@ -105,7 +105,7 @@ public class Util {
       }
 
       if (!COLOR_CACHE.containsKey(color)) {
-         int colorValue = color.getTextColor();
+         int colorValue = dyeTextColor(color);
          float[] hsb = Color.RGBtoHSB(colorValue >>> 16 & 0xFF, colorValue >>> 8 & 0xFF, colorValue & 0xFF, null);
          COLOR_CACHE.put(color, TextColor.fromRgb(16777215 & Color.HSBtoRGB(hsb[0], hsb[1] < 0.2 ? hsb[1] : 1.0F, hsb[2])));
       }
@@ -215,5 +215,15 @@ public class Util {
 
    public static Holder<SoundEvent> sound(SoundEvent event) {
       return BuiltInRegistries.SOUND_EVENT.wrapAsHolder(event);
+   }
+
+   // 26.4 移除了 DyeColor#getTextColor；恢复 1.21 时代原版染料文字色表（按 DyeColor#getId 排列），保持原有配色不变。
+   private static final int[] DYE_TEXT_COLORS = new int[]{
+      16383998, 16351261, 13061821, 3847130, 16701501, 8439583, 15961002, 4673362,
+      10329495, 1481884, 8991416, 3949738, 8606770, 6192150, 11546150, 1908001
+   };
+
+   public static int dyeTextColor(DyeColor color) {
+      return DYE_TEXT_COLORS[color.getId()];
    }
 }

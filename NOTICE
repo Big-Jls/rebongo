@@ -50,9 +50,20 @@ See THIRD-PARTY-NOTICES.md for the relevant Botania clauses.
 ------------------------------------------------------------------
 4. Dependencies (not bundled)
 ------------------------------------------------------------------
-LibX      - ModdingX (MelanX, noeppi_noeppi), Apache License 2.0
 NeoForge  - NeoForged, LGPL-2.1 (not bundled)
 Minecraft - Mojang, all rights reserved (not bundled)
+
+As of Minecraft 26.4 / ReBongo 26.4-1.0.0-port.1, LibX is no longer a dependency.
+The small LibX surface previously used by Bongo (org.moddingx.libx.mod.ModX,
+network.NetworkX / PacketHandler, codec.MoreCodecs / CodecHelper / MoreStreamCodecs,
+datapack.DataLoader, command.EnumArgumentIgnoreCase / CommandUtil,
+util.game.ServerMessages / ComponentUtil, util.lazy.CachedValue / LazyValue,
+render.ClientTickHandler, util.Misc) is replaced by the built-in compatibility layer under
+src/io/github/noeppi_noeppi/mods/bongo/compat/**, adapted from LibX
+(ModdingX - MelanX, noeppi_noeppi; Apache License 2.0).
+The adapted source files keep their attribution headers; modifications: rewritten for the
+Minecraft 26.4 / NeoForge 26.4 APIs (SerializableArgument, HudLayer, GuiPipeline) and trimmed
+to the subset ReBongo needs.
 
 ------------------------------------------------------------------
 5. Content credit

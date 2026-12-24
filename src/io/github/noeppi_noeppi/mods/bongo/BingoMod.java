@@ -5,6 +5,10 @@
  * MODIFIED for Minecraft 26.2 / NeoForge by Big_Jls (with DeepSeek-v4.1-Flash-1017) on 2026-11-08.
  * Changes: Forge 1.20.1 to NeoForge 26.2 port (registration, payloads, data loading,
  * rendering, commands, codecs); upstream ids and namespaces restored.
+ *
+ * MODIFIED for Minecraft 26.4 / NeoForge on 2026-12-25.
+ * Changes: dropped the LibX dependency (own compatibility layer), ported to the 26.4 command
+ * argument system (SerializableArgument) and the renamed HUD layer API (HudLayer / RegisterHudLayersEvent).
  * See LICENSE, NOTICE and THIRD-PARTY-NOTICES.md.
  */
 package io.github.noeppi_noeppi.mods.bongo;
@@ -14,8 +18,10 @@ import com.google.gson.GsonBuilder;
 import io.github.noeppi_noeppi.mods.bongo.command.BingoCommands;
 import io.github.noeppi_noeppi.mods.bongo.command.arg.GameSettingsArgument;
 import io.github.noeppi_noeppi.mods.bongo.command.arg.GameTasksArgument;
-import io.github.noeppi_noeppi.mods.bongo.compat.CuriosIntegration;
+import io.github.noeppi_noeppi.mods.bongo.compat.ModBase;
+import io.github.noeppi_noeppi.mods.bongo.compat.util.ClientTickHandler;
 import io.github.noeppi_noeppi.mods.bongo.compat.jei.AdvancementJeiClientEvents;
+import io.github.noeppi_noeppi.mods.bongo.compat.CuriosIntegration;
 import io.github.noeppi_noeppi.mods.bongo.config.ClientConfig;
 import io.github.noeppi_noeppi.mods.bongo.config.GameplayConfig;
 import io.github.noeppi_noeppi.mods.bongo.effect.DefaultEffects;
@@ -35,7 +41,6 @@ import io.github.noeppi_noeppi.mods.bongo.teleporters.PlayerTeleporterNothing;
 import io.github.noeppi_noeppi.mods.bongo.teleporters.PlayerTeleporterStandard;
 import io.github.noeppi_noeppi.mods.bongo.teleporters.PlayerTeleporters;
 import javax.annotation.Nonnull;
-import net.minecraft.commands.synchronization.ArgumentTypeInfos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Util;
@@ -49,16 +54,15 @@ import net.neoforged.fml.config.ModConfig.Type;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.neoforged.fml.loading.FMLEnvironment;
-import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
-import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
+import net.neoforged.neoforge.client.event.RegisterHudLayersEvent;
+import net.neoforged.neoforge.client.gui.VanillaHudLayers;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.registries.RegisterEvent;
-import org.moddingx.libx.mod.ModX;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 @Mod("bongo")
-public final class BingoMod extends ModX {
+public final class BingoMod extends ModBase {
    public static final Logger logger = LoggerFactory.getLogger("bongo");
    private static BingoMod instance;
    private static BingoNetwork network;
@@ -77,27 +81,19 @@ public final class BingoMod extends ModX {
    });
 
    public BingoMod(ModContainer container) {
+      super("bongo", container.getEventBus());
       instance = this;
       network = new BingoNetwork(this);
       container.registerConfig(Type.CLIENT, ClientConfig.CLIENT_CONFIG);
       container.registerConfig(Type.LOCAL, GameplayConfig.SERVER_CONFIG);
 
-      // 命令参数类型必须注册进 ArgumentTypeInfos.BY_CLASS，否则同步命令树时
-      // 会抛出 Unrecognized argument type 并导致玩家无法进入世界
-      ArgumentTypeInfos.registerByClass(GameTasksArgument.class, GameTasksArgument.Info.INSTANCE);
-      ArgumentTypeInfos.registerByClass(GameSettingsArgument.class, GameSettingsArgument.Info.INSTANCE);
-      logger.info(
-         "Command argument types registered: tasks={}, settings={}",
-         ArgumentTypeInfos.isClassRecognized(GameTasksArgument.class),
-         ArgumentTypeInfos.isClassRecognized(GameSettingsArgument.class)
-      );
-
       IEventBus bus = container.getEventBus();
       bus.addListener(this::registerStuff);
       if (FMLEnvironment.getDist() == Dist.CLIENT) {
-         bus.addListener(this::registerGuiLayers);
+         bus.addListener(this::registerHudLayers);
          bus.addListener(Keybinds::registerKeyBinds);
          NeoForge.EVENT_BUS.register(Keybinds.class);
+         NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.client.event.ClientTickEvent.Pre event) -> ClientTickHandler.tick(event));
          if (ModList.get().isLoaded("jei")) {
             NeoForge.EVENT_BUS.register(new AdvancementJeiClientEvents());
          }
@@ -141,12 +137,13 @@ public final class BingoMod extends ModX {
    }
 
    @OnlyIn(Dist.CLIENT)
-   private void registerGuiLayers(RegisterGuiLayersEvent event) {
-      event.registerAbove(VanillaGuiLayers.BOSS_OVERLAY, Identifier.fromNamespaceAndPath("bongo", "bongo"), RenderOverlay.INSTANCE);
+   private void registerHudLayers(RegisterHudLayersEvent event) {
+      event.registerAbove(VanillaHudLayers.BOSS_OVERLAY, Identifier.fromNamespaceAndPath("bongo", "bongo"), RenderOverlay.INSTANCE);
    }
 
    private void registerStuff(RegisterEvent event) {
-      event.register(Registries.COMMAND_ARGUMENT_TYPE, this.id("tasks"), () -> GameTasksArgument.Info.INSTANCE);
-      event.register(Registries.COMMAND_ARGUMENT_TYPE, this.id("settings"), () -> GameSettingsArgument.Info.INSTANCE);
+      // 26.4: command argument types are SerializableArgument.Type instances registered in COMMAND_ARGUMENT_TYPE
+      event.register(Registries.COMMAND_ARGUMENT_TYPE, this.id("tasks"), () -> GameTasksArgument.TYPE);
+      event.register(Registries.COMMAND_ARGUMENT_TYPE, this.id("settings"), () -> GameSettingsArgument.TYPE);
    }
 }

@@ -35,7 +35,7 @@ import net.minecraft.network.chat.Style;
 import net.minecraft.network.chat.ClickEvent.OpenFile;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
-import org.moddingx.libx.command.CommandUtil;
+import io.github.noeppi_noeppi.mods.bongo.compat.command.CommandUtil;
 
 public class DumpCommand implements Command<CommandSourceStack> {
    public int run(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {

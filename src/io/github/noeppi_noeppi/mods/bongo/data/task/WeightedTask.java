@@ -14,7 +14,7 @@ import com.mojang.datafixers.util.Pair;
 import com.mojang.serialization.Codec;
 import io.github.noeppi_noeppi.mods.bongo.task.Task;
 import java.util.stream.Stream;
-import org.moddingx.libx.codec.MoreCodecs;
+import io.github.noeppi_noeppi.mods.bongo.compat.codec.MoreCodecs;
 
 public record WeightedTask(Task task, int weight) implements WeightedTaskProvider {
    public static final Codec<WeightedTask> CODEC = MoreCodecs.extend(

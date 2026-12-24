@@ -16,7 +16,7 @@ import io.github.noeppi_noeppi.mods.bongo.task.Task;
 import io.github.noeppi_noeppi.mods.bongo.util.Util;
 import java.util.List;
 import java.util.stream.Stream;
-import org.moddingx.libx.codec.MoreCodecs;
+import io.github.noeppi_noeppi.mods.bongo.compat.codec.MoreCodecs;
 
 public record WeightedGroup(GameTaskGroup group, List<Integer> weights) implements WeightedTaskProvider {
    private static final Codec<List<Integer>> WEIGHTS_CODEC = Codec.either(Codec.INT, Codec.INT.listOf())

@@ -101,5 +101,6 @@
   "bongo.wc.bongo.lock": "占领模式",
   "bongo.draw": "平局",
   "bongo.win": " 获胜！",
-  "bongo.winplayers": " 获胜！成员："
+  "bongo.winplayers": " 获胜！成员：",
+  "bongo.command.argument.enum.invalid": "无效的值 '%s'（应为 %s）"
 }

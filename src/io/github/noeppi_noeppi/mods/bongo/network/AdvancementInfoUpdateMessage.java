@@ -27,7 +27,7 @@ import net.minecraft.network.protocol.common.custom.CustomPacketPayload.Type;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
-import org.moddingx.libx.network.PacketHandler;
+import io.github.noeppi_noeppi.mods.bongo.compat.network.PacketHandler;
 
 public record AdvancementInfoUpdateMessage(
       Identifier id,

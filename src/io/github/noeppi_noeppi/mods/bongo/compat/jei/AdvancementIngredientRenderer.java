@@ -13,6 +13,7 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.TooltipFlag;
@@ -34,7 +35,7 @@ public class AdvancementIngredientRenderer implements IIngredientRenderer<Advanc
    }
 
    @Override
-   public List<Component> getTooltip(AdvancementIngredient ingredient, TooltipFlag tooltipFlag) {
+   public List<Component> getTooltip(AdvancementIngredient ingredient, Item.TooltipContext tooltipContext, net.minecraft.world.entity.player.Player player, TooltipFlag tooltipFlag) {
       List<Component> tooltip = new ArrayList<>();
       AdvancementInfo info = AdvancementClientData.info(ingredient.id());
       if (info == null) {

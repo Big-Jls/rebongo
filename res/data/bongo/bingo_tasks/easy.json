@@ -7295,6 +7295,210 @@
                                     "id":  "bongo:maps",
                                     "count":  1
                                 }
+                  },
+                  {
+                      "type":  "bongo.item",
+                      "weight":  20,
+                      "value":  {
+                                    "id":  "minecraft:brittle_ice"
+                                }
+                  },
+                  {
+                      "type":  "bongo.item",
+                      "weight":  20,
+                      "value":  {
+                                    "id":  "minecraft:icicle"
+                                }
+                  },
+                  {
+                      "type":  "bongo.item",
+                      "weight":  15,
+                      "value":  {
+                                    "id":  "minecraft:ice_crystal"
+                                }
+                  },
+                  {
+                      "type":  "bongo.item",
+                      "weight":  18,
+                      "value":  {
+                                    "id":  "minecraft:packed_ice_bricks"
+                                }
+                  },
+                  {
+                      "type":  "bongo.item",
+                      "weight":  15,
+                      "value":  {
+                                    "id":  "minecraft:packed_ice_brick_slab"
+                                }
+                  },
+                  {
+                      "type":  "bongo.item",
+                      "weight":  15,
+                      "value":  {
+                                    "id":  "minecraft:packed_ice_brick_stairs"
+                                }
+                  },
+                  {
+                      "type":  "bongo.item",
+                      "weight":  15,
+                      "value":  {
+                                    "id":  "minecraft:packed_ice_brick_wall"
+                                }
+                  },
+                  {
+                      "type":  "bongo.item",
+                      "weight":  18,
+                      "value":  {
+                                    "id":  "minecraft:chiseled_packed_ice"
+                                }
+                  },
+                  {
+                      "type":  "bongo.item",
+                      "weight":  18,
+                      "value":  {
+                                    "id":  "minecraft:snow_bricks"
+                                }
+                  },
+                  {
+                      "type":  "bongo.item",
+                      "weight":  15,
+                      "value":  {
+                                    "id":  "minecraft:snow_brick_slab"
+                                }
+                  },
+                  {
+                      "type":  "bongo.item",
+                      "weight":  15,
+                      "value":  {
+                                    "id":  "minecraft:snow_brick_stairs"
+                                }
+                  },
+                  {
+                      "type":  "bongo.item",
+                      "weight":  15,
+                      "value":  {
+                                    "id":  "minecraft:snow_brick_wall"
+                                }
+                  },
+                  {
+                      "type":  "bongo.item",
+                      "weight":  18,
+                      "value":  {
+                                    "id":  "minecraft:calcite_pillar"
+                                }
+                  },
+                  {
+                      "type":  "bongo.item",
+                      "weight":  15,
+                      "value":  {
+                                    "id":  "minecraft:calcite_slab"
+                                }
+                  },
+                  {
+                      "type":  "bongo.item",
+                      "weight":  15,
+                      "value":  {
+                                    "id":  "minecraft:calcite_stairs"
+                                }
+                  },
+                  {
+                      "type":  "bongo.item",
+                      "weight":  15,
+                      "value":  {
+                                    "id":  "minecraft:calcite_wall"
+                                }
+                  },
+                  {
+                      "type":  "bongo.item",
+                      "weight":  18,
+                      "value":  {
+                                    "id":  "minecraft:polished_calcite"
+                                }
+                  },
+                  {
+                      "type":  "bongo.item",
+                      "weight":  15,
+                      "value":  {
+                                    "id":  "minecraft:polished_calcite_slab"
+                                }
+                  },
+                  {
+                      "type":  "bongo.item",
+                      "weight":  15,
+                      "value":  {
+                                    "id":  "minecraft:polished_calcite_stairs"
+                                }
+                  },
+                  {
+                      "type":  "bongo.item",
+                      "weight":  15,
+                      "value":  {
+                                    "id":  "minecraft:polished_calcite_wall"
+                                }
+                  },
+                  {
+                      "type":  "bongo.item",
+                      "weight":  18,
+                      "value":  {
+                                    "id":  "minecraft:polished_calcite_bricks"
+                                }
+                  },
+                  {
+                      "type":  "bongo.item",
+                      "weight":  15,
+                      "value":  {
+                                    "id":  "minecraft:polished_calcite_brick_slab"
+                                }
+                  },
+                  {
+                      "type":  "bongo.item",
+                      "weight":  15,
+                      "value":  {
+                                    "id":  "minecraft:polished_calcite_brick_stairs"
+                                }
+                  },
+                  {
+                      "type":  "bongo.item",
+                      "weight":  15,
+                      "value":  {
+                                    "id":  "minecraft:polished_calcite_brick_wall"
+                                }
+                  },
+                  {
+                      "type":  "bongo.item",
+                      "weight":  15,
+                      "value":  {
+                                    "id":  "minecraft:chiseled_soulshale"
+                                }
+                  },
+                  {
+                      "type":  "bongo.item",
+                      "weight":  20,
+                      "value":  {
+                                    "id":  "minecraft:ice_ball"
+                                }
+                  },
+                  {
+                      "type":  "bongo.item",
+                      "weight":  15,
+                      "value":  {
+                                    "id":  "minecraft:music_disc_flurry"
+                                }
+                  },
+                  {
+                      "type":  "bongo.biome",
+                      "weight":  18,
+                      "value":  "minecraft:ice_caves"
+                  },
+                  {
+                      "type":  "bongo.entity",
+                      "weight":  18,
+                      "value":  "minecraft:frostbite"
+                  },
+                  {
+                      "type":  "bongo.advancement",
+                      "weight":  18,
+                      "value":  "minecraft:adventure/what_goes_around_comes_around"
                   }
               ]
 }

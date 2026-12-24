@@ -10,13 +10,12 @@
 package io.github.noeppi_noeppi.mods.bongo.data.settings;
 
 import com.mojang.serialization.Codec;
-import io.github.noeppi_noeppi.mods.bongo.BingoMod;
+import io.github.noeppi_noeppi.mods.bongo.BingoMod$;
 import io.github.noeppi_noeppi.mods.bongo.teleporters.PlayerTeleporter;
 import io.github.noeppi_noeppi.mods.bongo.teleporters.PlayerTeleporterDefault;
 import java.util.Set;
-import org.moddingx.libx.annotation.api.Codecs;
 
 public record LevelSettings(Set<KeptLevelData> keep, PlayerTeleporter teleporter, int teleportRadius) {
-   public static final Codec<LevelSettings> CODEC = Codecs.get(BingoMod.class, LevelSettings.class);
+   public static final Codec<LevelSettings> CODEC = BingoMod$.codec(LevelSettings.class);
    public static final LevelSettings DEFAULT = new LevelSettings(Set.of(), PlayerTeleporterDefault.INSTANCE, 10000);
 }

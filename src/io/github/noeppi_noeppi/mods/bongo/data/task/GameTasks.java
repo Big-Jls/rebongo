@@ -19,7 +19,7 @@ import java.util.Random;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.packs.resources.ResourceManager;
-import org.moddingx.libx.datapack.DataLoader;
+import io.github.noeppi_noeppi.mods.bongo.compat.datapack.DataLoader;
 
 public class GameTasks {
    public static final Codec<GameTasks> CODEC = WeightedTaskProvider.CODEC

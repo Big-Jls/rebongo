@@ -30,8 +30,8 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.DyeColor;
-import org.moddingx.libx.command.CommandUtil;
-import org.moddingx.libx.util.game.ServerMessages;
+import io.github.noeppi_noeppi.mods.bongo.compat.command.CommandUtil;
+import io.github.noeppi_noeppi.mods.bongo.compat.util.ServerMessages;
 
 public class CreateCommand implements Command<CommandSourceStack> {
    public int run(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {

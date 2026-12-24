@@ -16,7 +16,7 @@ import com.mojang.brigadier.exceptions.SimpleCommandExceptionType;
 import io.github.noeppi_noeppi.mods.bongo.Bingo;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.network.chat.Component;
-import org.moddingx.libx.util.game.ServerMessages;
+import io.github.noeppi_noeppi.mods.bongo.compat.util.ServerMessages;
 
 public class StopCommand implements Command<CommandSourceStack> {
    public int run(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {

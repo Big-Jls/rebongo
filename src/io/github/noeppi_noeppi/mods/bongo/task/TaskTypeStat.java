@@ -38,7 +38,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.ItemLike;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
-import org.moddingx.libx.render.RenderHelper;
 
 public class TaskTypeStat implements TaskType<StatAndValue> {
    public static final TaskTypeStat INSTANCE = new TaskTypeStat();
@@ -196,7 +195,6 @@ public class TaskTypeStat implements TaskType<StatAndValue> {
          graphics.pose().translate(0.0F, 0.0F);
          graphics.pose().scale(0.6666667F, 0.6666667F);
          String text = element.stat().format(element.value());
-         RenderHelper.resetColor();
          Font font = Minecraft.getInstance().font;
          graphics.text(font, text, 25 - font.width(text), 17, 16777215, true);
          graphics.pose().popMatrix();

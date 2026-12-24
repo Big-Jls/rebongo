@@ -15,7 +15,7 @@ import java.util.List;
 import java.util.Set;
 import java.util.function.Function;
 import net.minecraft.util.Unit;
-import org.moddingx.libx.codec.MoreCodecs;
+import io.github.noeppi_noeppi.mods.bongo.compat.codec.MoreCodecs;
 
 public enum KeptLevelData {
    game_mode,

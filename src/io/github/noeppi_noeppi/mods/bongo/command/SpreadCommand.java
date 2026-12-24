@@ -29,13 +29,13 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.neoforged.neoforge.common.NeoForge;
-import org.moddingx.libx.util.game.ServerMessages;
+import io.github.noeppi_noeppi.mods.bongo.compat.util.ServerMessages;
 
 public class SpreadCommand implements Command<CommandSourceStack> {
    public int run(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
       Level level = ((CommandSourceStack)context.getSource()).getLevel();
       Bingo bingo = Bingo.get(level);
-      int teams = Mth.clamp((Integer)context.getArgument("amount", Integer.class), 1, 16);
+      int teams = Math.max(1, Math.min(16, (Integer)context.getArgument("amount", Integer.class)));
       List<Player> players = new ArrayList<>(level.getServer().getPlayerList().getPlayers());
       if (!bingo.active()) {
          throw new SimpleCommandExceptionType(Component.translatable("bongo.cmd.team.noactive")).create();

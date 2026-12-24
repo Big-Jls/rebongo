@@ -10,9 +10,8 @@
 package io.github.noeppi_noeppi.mods.bongo.data.settings;
 
 import com.mojang.serialization.Codec;
-import io.github.noeppi_noeppi.mods.bongo.BingoMod;
+import io.github.noeppi_noeppi.mods.bongo.BingoMod$;
 import io.github.noeppi_noeppi.mods.bongo.data.WinCondition;
-import org.moddingx.libx.annotation.api.Codecs;
 
 public record PlaySettings(
    WinCondition winCondition,
@@ -26,7 +25,7 @@ public record PlaySettings(
    boolean leaderboard,
    boolean lockout
 ) {
-   public static final Codec<PlaySettings> CODEC = Codecs.get(BingoMod.class, PlaySettings.class);
+   public static final Codec<PlaySettings> CODEC = BingoMod$.codec(PlaySettings.class);
    public static final PlaySettings DEFAULT = new PlaySettings(
       WinCondition.DEFAULT, true, false, false, new TimeSetting.Unlimited(), false, false, 0, false, false
    );

@@ -32,13 +32,10 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.FormattedCharSequence;
-import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.ItemLore;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
-import org.moddingx.libx.base.BlockBase;
-import org.moddingx.libx.base.ItemBase;
 
 public class TaskTypeItem implements TaskType<ItemStack> {
    public static final TaskTypeItem INSTANCE = new TaskTypeItem();
@@ -86,20 +83,7 @@ public class TaskTypeItem implements TaskType<ItemStack> {
    @Override
    public Stream<ItemStack> listElements(MinecraftServer server, @Nullable ServerPlayer player) {
       return player == null
-         ? BuiltInRegistries.ITEM
-            .stream()
-            .flatMap(
-               item -> {
-                  if (item instanceof ItemBase base) {
-                     return Stream.of(new ItemStack(base));
-                  } else {
-                     return item instanceof BlockItem blockItem && blockItem.getBlock() instanceof BlockBase base
-                        ? Stream.of(new ItemStack(base))
-                        : Stream.of(new ItemStack(item));
-                  }
-               }
-            )
-            .filter(stack -> !stack.isEmpty())
+         ? BuiltInRegistries.ITEM.stream().map(ItemStack::new).filter(stack -> !stack.isEmpty())
          : player.getInventory().getNonEquipmentItems().stream().filter(stack -> !stack.isEmpty());
    }
 

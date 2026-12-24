@@ -1,5 +1,48 @@
 # Changelog
 
+## 26.4-1.0.0-port.1 — 2026-12-25
+
+### Changed
+
+- **Upgraded to Minecraft 26.4.1 / NeoForge 26.4.1.3-beta.**
+- **LibX dependency removed.** LibX still has no 26.4 build, so the small LibX surface
+  Bongo used is now provided by a built-in compatibility layer under
+  `src/io/github/noeppi_noeppi/mods/bongo/compat/` (adapted from LibX, Apache-2.0):
+  - `ModBase` replaces `ModX`; `BingoMod$` builds its codecs lazily without
+    `ProcessorInterface` / `LazyMapBuilder` (`BingoMod$.codec(Class)` instead of `Codecs.get`).
+  - `compat.network.NetworkBase` / `PacketHandler` replace `NetworkX` / `PacketHandler`
+    (same payload registration on `RegisterPayloadHandlersEvent`, protocol version `"6"`).
+  - `compat.codec.MoreCodecs` / `CodecHelper` / `MoreStreamCodecs` replace the LibX codecs
+    (`extend`, `mapDispatch`, `lazy`, `optionalFieldOf`, `fixed`, `enumCodec`, `COMPOUND_TAG`).
+  - `compat.datapack.DataLoader` replaces `DataLoader.loadJson` (same multi-namespace folder
+    scan and soft error logging for `bingo_tasks` / `bingo_settings`).
+  - `compat.command.EnumArgument` replaces `EnumArgumentIgnoreCase` (port of the LibX
+    case-insensitive enum argument to 26.4 `SerializableArgument`).
+  - `CachedValue`, `LazyValue`, `ServerMessages`, `CommandUtil`, `ComponentUtil.subSequence`,
+    `ClientTickHandler` replace the remaining helpers; `ItemBase` / `BlockBase` branches in
+    `TaskTypeItem` and `RenderHelper.resetColor()` were dropped (ReBongo never used them).
+  - `neoforge.mods.toml` no longer declares a `libx` dependency; `build.ps1` no longer takes
+    `-LibXJar` and now defaults to `26.4.1` / `26.4.1.3-beta` with FancyModLoader 13.
+- **26.4 Minecraft / NeoForge API migration:**
+  - Commands: `GameTasksArgument` and `GameSettingsArgument` are rewritten as
+    `SerializableArgument.ContextFree` with `SerializableArgument.Type` (MapCodec + StreamCodec)
+    registered in `Registries.COMMAND_ARGUMENT_TYPE`; `IntegerArgument` / `BooleanArgument`
+    replace the Brigadier argument types; `.requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS))`
+    replaces `HasCommandLevel`; `Mth.clamp` usage in `SpreadCommand` replaced with `Math.min/max`.
+  - HUD: `RenderOverlay` implements `HudLayer` with `render(GuiGraphicsExtractor)`;
+    `BingoMod` listens to `RegisterHudLayersEvent` and uses `VanillaHudLayers.BOSS_OVERLAY`.
+  - Rendering: `ItemRenderUtil` blits with `GuiPipeline.TEXTURED`.
+  - `DyeColor#getTextColor()` removal: restored the 1.21 vanilla dye text-color table in
+    `Util.dyeTextColor(DyeColor)` (used by team text formatting and the card overlay).
+  - `SoundEvents.UI_TOAST_CHALLENGE_COMPLETE` is now a `Holder<SoundEvent>`; `.value()` is
+    passed to `Util.sound`.
+  - `DataLoader` Gson builder uses `setLenient()` (older Gson API present on the compile
+    classpath alongside Gson 2.15).
+- **Optional integrations updated:** JEI 32 (`IIngredientRenderer#getTooltip` now takes
+  `Item.TooltipContext` and `Player`), Curios 18 API jars for 26.4.
+- Added `bongo.command.argument.enum.invalid` to `en_us.json` / `zh_cn.json` for the
+  invalid enum value message of `/bingo join <team>`.
+
 ## 26.3-1.0.0-port.7 — 2026-12-21
 
 ### Added

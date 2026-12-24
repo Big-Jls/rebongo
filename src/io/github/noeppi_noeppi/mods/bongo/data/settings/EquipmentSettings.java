@@ -10,14 +10,13 @@
 package io.github.noeppi_noeppi.mods.bongo.data.settings;
 
 import com.mojang.serialization.Codec;
-import io.github.noeppi_noeppi.mods.bongo.BingoMod;
+import io.github.noeppi_noeppi.mods.bongo.BingoMod$;
 import io.github.noeppi_noeppi.mods.bongo.data.Team;
 import java.util.List;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.Prediction;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.ItemStack;
-import org.moddingx.libx.annotation.api.Codecs;
 
 public record EquipmentSettings(
    List<ItemStack> inventory,
@@ -29,7 +28,7 @@ public record EquipmentSettings(
    List<ItemStack> backpack,
    List<ItemStack> emergency
 ) {
-   public static final Codec<EquipmentSettings> CODEC = Codecs.get(BingoMod.class, EquipmentSettings.class);
+   public static final Codec<EquipmentSettings> CODEC = BingoMod$.codec(EquipmentSettings.class);
    public static final EquipmentSettings DEFAULT = new EquipmentSettings(
       List.of(), ItemStack.EMPTY, ItemStack.EMPTY, ItemStack.EMPTY, ItemStack.EMPTY, ItemStack.EMPTY, List.of(), List.of()
    );

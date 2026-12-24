@@ -15,7 +15,7 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
 import net.neoforged.neoforge.network.registration.HandlerThread;
-import org.moddingx.libx.network.PacketHandler;
+import io.github.noeppi_noeppi.mods.bongo.compat.network.PacketHandler;
 
 public record NightVisionToggleMessage() implements CustomPacketPayload {
    public static final Type<NightVisionToggleMessage> TYPE = new Type(Identifier.fromNamespaceAndPath("bongo", "night_vision_toggle"));
