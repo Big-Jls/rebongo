@@ -2,7 +2,7 @@
 
 > English: [README.en.md](README.en.md)
 
-> **分支说明**：`main` 分支面向 **Minecraft 26.4.1 + NeoForge 26.4.1.3-beta+（26.4 全系 beta）**，版本号 `26.4-x.y.z`（当前 `26.4-1.0.0-port.1`）。**26.4 起不再需要 LibX**（原 LibX 依赖面由内置兼容层接管）。26.3 版本在 `26.3` 分支，26.2 / 26.1.2 版本在对应分支（仅严重 BUG 维护）。
+> **分支说明**：`26.4` 分支面向 **Minecraft 26.4.1 + NeoForge 26.4.1.3-beta+（26.4 全系 beta）**，版本号 `26.4-x.y.z`（当前 `26.4-1.0.0-port.1`）；**26.4 起不再需要 LibX**（原 LibX 依赖面由内置兼容层接管）。`main` 分支仍为 26.3（当前 `26.3-1.0.0-port.7`），更早的 26.2 / 26.1.2 版本在对应分支（仅严重 BUG 维护）。
 
 > **原项目（上游）**
 > - Bongo — <https://github.com/noeppi-noeppi/Bongo>

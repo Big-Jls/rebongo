@@ -1,6 +1,6 @@
 # ReBongo — Unofficial NeoForge 26.4 Port of Bongo
 
-> **Branch note**: the `main` branch targets **Minecraft 26.4.1 + NeoForge 26.4.1.3-beta+ (the whole 26.4 line is beta)**, versioned `26.4-x.y.z` (currently `26.4-1.0.0-port.1`). **LibX is no longer required as of 26.4**; the small LibX surface Bongo used is now provided by a built-in compatibility layer. The 26.3 version lives on the `26.3` branch, 26.2 / 26.1.2 on their branches (critical fixes only).
+> **Branch note**: the `26.4` branch targets **Minecraft 26.4.1 + NeoForge 26.4.1.3-beta+ (the whole 26.4 line is beta)**, versioned `26.4-x.y.z` (currently `26.4-1.0.0-port.1`); **LibX is no longer required as of 26.4** (the small LibX surface Bongo used is now provided by a built-in compatibility layer). The `main` branch is still 26.3 (currently `26.3-1.0.0-port.7`); 26.2 / 26.1.2 live on their own branches (critical fixes only).
 
 > **Upstream projects**
 > - Bongo — <https://github.com/noeppi-noeppi/Bongo>
