@@ -48,9 +48,13 @@
   `husbandry/axolotl_in_a_bucket` (+1 → 122 advancements; all non-root advancements).
   Newly added simple/common entries use low hard weights (items: source weight ≥25 → 5,
   20–24 → 6, 15–19 → 8, 10–14 → 10, ≤9 → 12; simple biomes 5–8; common mobs 5–6;
-  axolotl advancement 5) so trivial tasks rarely appear in hard. Existing hard weights
-  are unchanged. `the_void`, `giant` and the 5 root advancements are still not in any set
-  (unobtainable / removed on purpose).
+  axolotl advancement 5) so trivial tasks rarely appear in hard. The 26 inherited simple
+  entries that still had weights 24–30 were lowered as well: apple, brown_mushroom,
+  minecart, lantern, poppy, porkchop, potato, polished_andesite, basalt, bone_block,
+  coal_block, mutton, painting, peony, flower_pot, water_bucket, sugar, writable_book → 6;
+  chipped_anvil, cod_bucket, fermented_spider_eye, fletching_table, furnace_minecart,
+  lodestone, crossbow, piston → 8. `the_void`, `giant` and the 5 root advancements are
+  still not in any set (unobtainable / removed on purpose).
 
 ## 26.3-1.0.0-port.7 — 2026-12-21
 
