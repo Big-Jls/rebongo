@@ -55,6 +55,22 @@
   chipped_anvil, cod_bucket, fermented_spider_eye, fletching_table, furnace_minecart,
   lodestone, crossbow, piston → 8. `the_void`, `giant` and the 5 root advancements are
   still not in any set (unobtainable / removed on purpose).
+- **Follow-up hard weight pass.** Hard weights were adjusted once more (easy/normal
+  untouched):
+  - All 521 tasks added from easy/normal in the superset step were lowered one tier
+    (5 → 4, 6 → 5, 8 → 6, 10 → 8) and the 26 simple inherited entries were lowered again
+    (6 → 5, 8 → 6).
+  - The 997 hard-native entries (original hard data plus the three 26.4 hard tasks, excluding
+    the 26 simple ones) gained +1 (e.g. `netherite_ingot` 19 → 20, `wither_skeleton_skull`
+    30 → 31, `dappled_forest` 12 → 13, `what_goes_around_comes_around` 12 → 13,
+    `nether/all_effects` 1 → 2).
+  - Resulting hard distributions: items (1264, avg 11.1) 4×91, 5×120, 6×274, 8×45, 9×8,
+    11×192, 12×7, 13×176, 14×14, 15×43, 16×77, 17×32, 18×2, 19×13, 20×15, 21×123, 23×19,
+    24×6, 25×2, 26×4, 31×1; biomes (67, 13.9) 4×2, 5×6, 6×1, 11×2, 12×5, 13×25, 14×1, 15×3,
+    16×9, 17×1, 18×1, 21×8, 23×1, 25×2; entities (90, 14.1) 4×8, 5×4, 9×1, 11×10, 13×22,
+    14×3, 15×7, 16×14, 18×2, 19×2, 20×1, 21×12, 23×2, 25×1, 26×1; advancements (122, 15.7)
+    2×1, 3×2, 4×1, 6×4, 9×4, 11×11, 13×46, 14×1, 16×9, 17×2, 19×1, 20×1, 21×22, 23×5, 24×1,
+    26×9, 29×1, 31×1; map tag 13.
 
 ## 26.3-1.0.0-port.7 — 2026-12-21
 
