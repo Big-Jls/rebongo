@@ -4670,11 +4670,6 @@
                   },
                   {
                       "type":  "bongo.advancement",
-                      "weight":  15,
-                      "value":  "minecraft:adventure/sniper_duel"
-                  },
-                  {
-                      "type":  "bongo.advancement",
                       "weight":  25,
                       "value":  "minecraft:adventure/bullseye"
                   },

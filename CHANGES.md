@@ -72,6 +72,35 @@
     2×1, 3×2, 4×1, 6×4, 9×4, 11×11, 13×46, 14×1, 16×9, 17×2, 19×1, 20×1, 21×22, 23×5, 24×1,
     26×9, 29×1, 31×1; map tag 13.
 
+### Data adjustments (2026-12-27, no version bump)
+
+- `castbingo:advancement_hard` now contains **all 127 visible advancements** of
+  Minecraft 26.4.1 (including the 5 tab roots; previously 63 with a duplicated
+  `nether/fast_travel`). Very hard challenge advancements have weight `1` while
+  the other 99 advancements have weight `20`, so a 25-task card contains at most
+  1–2 of them (simulated distribution: 0 → 66.8%, 1 → 27.5%, 2 → 5.1%,
+  3+ → 0.65%).
+  Very hard tier (28): `adventure/adventuring_time` (探索的时光),
+  `adventure/kill_all_mobs` (资深怪物猎人),
+  `adventure/trim_with_all_exclusive_armor_patterns` (匠心独具),
+  `adventure/arbalistic`, `adventure/overoverkill`,
+  `adventure/two_birds_one_arrow`, `adventure/sniper_duel`,
+  `adventure/very_very_frightening`, `adventure/revaulting`,
+  `husbandry/balanced_diet` (均衡饮食), `husbandry/bred_all_animals`,
+  `husbandry/complete_catalogue`, `husbandry/whole_pack`,
+  `husbandry/froglights`, `husbandry/leash_all_frog_variants`,
+  `husbandry/obtain_sniffer_egg`, `husbandry/obtain_netherite_hoe`,
+  `husbandry/allay_deliver_cake_to_note_block`, `nether/all_effects`
+  (为什么会变成这样呢？), `nether/all_potions` (狂乱的鸡尾酒),
+  `nether/create_beacon`, `nether/create_full_beacon` (信标工程师),
+  `nether/uneasy_alliance`, `nether/netherite_armor`, `nether/summon_wither`,
+  `end/respawn_dragon`, `end/levitate`, `story/cure_zombie_villager`.
+- These very hard advancements were removed from the normal/easy sets:
+  `castbingo:advancement_normal` (61 → 54), `bongo:normal` (1017 → 1007),
+  `bongo:easy` (1109 → 1108, removed `adventure/sniper_duel`).
+  `castbingo:slightly_hard` had none. `bongo:hard` is unchanged (its weights
+  already give about 0.5 such tasks per card).
+
 ## 26.3-1.0.0-port.7 — 2026-12-21
 
 ### Added
