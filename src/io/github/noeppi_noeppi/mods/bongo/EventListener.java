@@ -18,6 +18,7 @@ import io.github.noeppi_noeppi.mods.bongo.task.Task;
 import io.github.noeppi_noeppi.mods.bongo.task.TaskTypeAdvancement;
 import io.github.noeppi_noeppi.mods.bongo.task.TaskTypeBiome;
 import io.github.noeppi_noeppi.mods.bongo.task.TaskTypeEffect;
+import io.github.noeppi_noeppi.mods.bongo.task.TaskTypeEnchantment;
 import io.github.noeppi_noeppi.mods.bongo.task.TaskTypeEntity;
 import io.github.noeppi_noeppi.mods.bongo.task.TaskTypeItem;
 import io.github.noeppi_noeppi.mods.bongo.task.TaskTypeStat;
@@ -252,6 +253,9 @@ public class EventListener {
             } catch (Exception e) {
                e.printStackTrace();
             }
+
+            // 附魔任务没有对应的完成事件：每 20 tick 扫描一次背包与装备栏
+            bingo.checkCompleted(TaskTypeEnchantment.INSTANCE, event.getEntity(), TaskTypeEnchantment.DUMMY);
 
             if (bingo.getSettings().game().invulnerable()) {
                event.getEntity().getFoodData().setFoodLevel(20);

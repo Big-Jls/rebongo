@@ -68,6 +68,7 @@ Bongo 是一个多人宾果小游戏：玩家组队，在 Bingo Card 上完成�
 - **不再依赖 LibX**：ReBongo 只用到 LibX 的入口基类、网络注册、少量 Codec/数据加载/工具方法，26.4 起由 `compat/` 下的内置兼容层提供（`ModBase`、`NetworkBase`/`PacketHandler`、`MoreCodecs`/`CodecHelper`/`MoreStreamCodecs`、`DataLoader`、`EnumArgument`、`CachedValue` 等）；不再需要安装 LibX 前置，升级也不再受 LibX 发布节奏阻塞。
 - 适配 26.4 破坏性变更：命令参数改为 `SerializableArgument` 体系（`/bingo tasks`、`/bingo settings` 两个参数与队伍颜色参数），HUD 层改为 `HudLayer` / `RegisterHudLayersEvent`，GUI 渲染管线改为 `GuiPipeline.TEXTURED`。
 - 新增 `TraderSpawnPatch`：短局中让流浪商人有机会刷新。
+- **任务集与发牌调整（26.4）**：`bongo:hard` 内置 43 个附魔任务与 34 个药水效果任务（`bongo.effect`，图标用原版 `textures/mob_effect/*.png`；排除生存无法获取的幸运/霉运/生命提升以及默认无限夜视的夜视），并移除了附魔书物品任务；`bongo:easy` / `bongo:normal` / `bongo:hard` 在本地权重抽卡时附加每类型数量限制（`limits`：hard 进度/药水/附魔/群系/击杀各 1–3 个，easy/normal 进度/群系/击杀各 1–3 个，物品与地图标签不限）。
 - 已包含上游的可选联动 **Curios**（开局清空饰品栏）与 **JEI 联动**（创建/进行期间即 `/bingo create` 后就把 Bingo 卡上的物品与进度任务写入 JEI 书签，停止对局后移除；客户端配置 `modify_jei_bookmarks`，默认开启）：
   - 仅在装有对应 mod 时生效（Curios 需 26.4 的 18.x，JEI 需 26.4 的 32.x），未安装时行为与原版一致；
   - JEI 书签只增删 Bongo 自己添加的条目，不会清掉玩家已有书签；

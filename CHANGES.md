@@ -101,6 +101,47 @@
   `castbingo:slightly_hard` had none. `bongo:hard` is unchanged (its weights
   already give about 0.5 such tasks per card).
 
+### Task set & card creation adjustments (2026-12-28, no version bump)
+
+- **Enchantment task type moved into ReBongo.** `bongo.enchantment` is now provided by
+  ReBongo itself (`TaskTypeEnchantment`, registered in `BingoMod`, elements listed by
+  `/bingo dump`). Completion is polled every 20 ticks in `EventListener#playerTick`
+  (inventory + equipment, same rule as before), and the `bingo.task.enchantment.name`
+  translation is shipped in ReBongo's `zh_cn` / `en_us`. HexBingo no longer registers or
+  injects this task type.
+- **`bongo:hard` gained 43 enchantment tasks** (all vanilla 26.4.1 enchantments), weighted
+  by obtainability: common enchanting-table enchantments 8–15 (protection 9, efficiency 8,
+  unbreaking 9, sharpness 9, power 9, …), rare/non-treasure 12–15 (silk_touch 15, fortune 14,
+  infinity 14, multishot 14, lunge 13, …), trident-only 18–22 (loyalty 18, impaling 19,
+  riptide 20, channeling 22), mace-only 20–28 (density 20, breach 22, wind_burst 28),
+  treasure 16–24 (binding/vanishing curse 16, frost_walker 18, mending 19, soul_speed 22,
+  swift_sneak 24).
+- **`bongo:hard` gained 34 potion effect tasks** (`bongo.effect`), weighted by obtainability
+  5–26 (hunger 5, glowing 8, weakness/nausea/absorption 9, poison/speed/regeneration 10,
+  slowness/freezing/strength 11, fire_resistance/weaving/infested 12, jump_boost/oozing/
+  water_breathing 13, blindness/resistance 14, bad_omen/dolphins_grace/invisibility/wither 15,
+  slow_falling 16, darkness/breath_of_the_nautilus 17, mining_fatigue 18, levitation/raid_omen
+  19, trial_omen/wind_charged 20, conduit_power 22, hero_of_the_village 23, haste 26).
+  Survival-unobtainable `luck`, `unluck` and `health_boost` are excluded, and `night_vision`
+  is excluded because ReBongo grants infinite night vision by default (N key). Icons are the
+  vanilla `textures/mob_effect/<id>.png` textures (existing `PotionTextureRenderCache`).
+- **`bongo:hard` item task `minecraft:enchanted_book` (weight 13) removed.**
+- **Per-type card limits (`limits`) for `bongo:easy` / `bongo:normal` / `bongo:hard`.**
+  Task files can declare an optional `limits` map (`{"<task type>": {"min": …, "max": …}}`)
+  consumed by the local weighted draw (`GameTaskGroup#choseTasks` with `GameTasks` limits):
+  the draw stays weight-proportional, types that reached their maximum are skipped, and when
+  only as many slots as missing minimums remain only tasks of types below their minimum are
+  drawn. `bongo:hard`: advancement / effect / enchantment / biome / entity all 1–3;
+  `bongo:easy` & `bongo:normal`: advancement / biome / entity 1–3 (they have no effect or
+  enchantment tasks). Item and map tag tasks stay unlimited. Task sets without `limits`
+  (all `castbingo:*`) keep the previous unconstrained draw.
+  Simulated with the built code (5000 hard / 3000 normal / 3000 easy cards): 0 failures,
+  all cards 25 tasks and every constrained type inside its bounds — hard averages:
+  advancement 2.10, biome 1.44, effect 1.14, enchantment 1.22, entity 1.70, item 17.38,
+  tag 0.02; normal: 2.03 / 1.41 / — / — / 1.80 / 19.75; easy: 1.45 / 1.26 / — / — / 1.48 /
+  20.81. Verified end-to-end on the 26.4.1 dedicated server (`/bingo create` cards contain
+  enchantment and effect tasks and satisfy the limits; `/bingo dump` lists `bongo.enchantment`).
+
 ## 26.3-1.0.0-port.7 — 2026-12-21
 
 ### Added

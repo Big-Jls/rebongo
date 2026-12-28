@@ -5,6 +5,12 @@
  * MODIFIED for Minecraft 26.2 / NeoForge by Big_Jls (with DeepSeek-v4.1-Flash-1017) on 2026-11-08.
  * Changes: Forge 1.20.1 to NeoForge 26.2 port (registration, payloads, data loading,
  * rendering, commands, codecs); upstream ids and namespaces restored.
+ *
+ * MODIFIED for Minecraft 26.4 / NeoForge on 2026-12-28.
+ * Changes: optional per-type task count limits (min/max) for the weighted card
+ * creation; the draw stays weight based, types that reached their maximum are
+ * skipped and when only as many slots as missing minimums are left, only tasks
+ * of types still below their minimum are drawn.
  * See LICENSE, NOTICE and THIRD-PARTY-NOTICES.md.
  */
 package io.github.noeppi_noeppi.mods.bongo.data.task;
@@ -61,10 +67,148 @@ public class GameTaskGroup {
    }
 
    public Either<List<Task>, String> choseTasks(Random random, int taskAmount) {
+      return this.choseTasks(random, taskAmount, Map.of());
+   }
+
+   public Either<List<Task>, String> choseTasks(Random random, int taskAmount, Map<String, TaskLimit> limits) {
       if (this.builtTasks.size() < taskAmount) {
          return Either.right("bongo.cmd.create.less.subgroup");
       }
 
+      Map<String, TaskLimit> active = this.activeLimits(limits);
+      if (active.isEmpty() || !this.canSatisfyLimits(taskAmount, active)) {
+         return this.choseWeightedTasks(random, taskAmount);
+      }
+
+      int collectedTasks = 0;
+      List<Task> theTasks = new ArrayList<>();
+      Map<GameTaskGroup, Integer> theGroups = new HashMap<>();
+      Map<String, Integer> typeCounts = new HashMap<>();
+      boolean[] used = new boolean[this.builtTasks.size()];
+
+      while (collectedTasks < taskAmount) {
+         int remaining = taskAmount - collectedTasks;
+         int deficit = 0;
+
+         for (Entry<String, TaskLimit> entry : active.entrySet()) {
+            int missing = entry.getValue().min() - typeCounts.getOrDefault(entry.getKey(), 0);
+            if (missing > 0) {
+               deficit += missing;
+            }
+         }
+
+         boolean fillMinimums = remaining <= deficit;
+         int eligibleWeight = 0;
+
+         for (int i = 0; i < this.builtTasks.size(); i++) {
+            if (!used[i] && this.isEligible(this.builtTasks.get(i), active, typeCounts, fillMinimums)) {
+               eligibleWeight += this.builtTasks.get(i).getSecond();
+            }
+         }
+
+         if (eligibleWeight <= 0) {
+            return Either.right("bongo.cmd.create.less.subgroup");
+         }
+
+         int rand = random.nextInt(eligibleWeight);
+         int weightCounted = 0;
+
+         for (int i = 0; i < this.builtTasks.size(); i++) {
+            if (used[i] || !this.isEligible(this.builtTasks.get(i), active, typeCounts, fillMinimums)) {
+               continue;
+            }
+
+            Pair<Either<Task, GameTaskGroup>, Integer> pair = this.builtTasks.get(i);
+            weightCounted += pair.getSecond();
+            if (weightCounted > rand) {
+               Either<Task, GameTaskGroup> taskDef = pair.getFirst();
+               if (taskDef.left().isPresent()) {
+                  Task task = taskDef.left().get();
+                  theTasks.add(task.withWeight(pair.getSecond()));
+                  typeCounts.merge(task.getType().id(), 1, Integer::sum);
+               } else if (taskDef.right().isPresent()) {
+                  theGroups.merge(taskDef.right().get(), 1, Integer::sum);
+               }
+
+               used[i] = true;
+               collectedTasks++;
+               break;
+            }
+         }
+      }
+
+      return this.expandGroups(random, theTasks, theGroups);
+   }
+
+   private Map<String, TaskLimit> activeLimits(Map<String, TaskLimit> limits) {
+      Map<String, Integer> available = new HashMap<>();
+      for (Pair<Either<Task, GameTaskGroup>, Integer> pair : this.builtTasks) {
+         if (pair.getFirst().left().isPresent()) {
+            available.merge(pair.getFirst().left().get().getType().id(), 1, Integer::sum);
+         }
+      }
+
+      Map<String, TaskLimit> active = new HashMap<>();
+      for (Entry<String, TaskLimit> entry : limits.entrySet()) {
+         int count = available.getOrDefault(entry.getKey(), 0);
+         TaskLimit limit = entry.getValue();
+         if (count > 0 && limit.max() > 0) {
+            int min = Math.min(Math.max(0, limit.min()), count);
+            int max = Math.max(min, Math.min(limit.max(), count));
+            active.put(entry.getKey(), new TaskLimit(min, max));
+         }
+      }
+      return active;
+   }
+
+   private boolean canSatisfyLimits(int taskAmount, Map<String, TaskLimit> active) {
+      Map<String, Integer> available = new HashMap<>();
+      int unrestricted = 0;
+      for (Pair<Either<Task, GameTaskGroup>, Integer> pair : this.builtTasks) {
+         if (pair.getFirst().left().isPresent()) {
+            String type = pair.getFirst().left().get().getType().id();
+            available.merge(type, 1, Integer::sum);
+            if (!active.containsKey(type)) {
+               unrestricted++;
+            }
+         } else {
+            unrestricted++;
+         }
+      }
+
+      int minSum = 0;
+      int maxSum = unrestricted;
+      for (Entry<String, TaskLimit> entry : active.entrySet()) {
+         minSum += entry.getValue().min();
+         maxSum += Math.min(entry.getValue().max(), available.getOrDefault(entry.getKey(), 0));
+      }
+      return minSum <= taskAmount && maxSum >= taskAmount;
+   }
+
+   private boolean isEligible(
+      Pair<Either<Task, GameTaskGroup>, Integer> pair,
+      Map<String, TaskLimit> active,
+      Map<String, Integer> typeCounts,
+      boolean fillMinimums
+   ) {
+      String type = null;
+      if (pair.getFirst().left().isPresent()) {
+         type = pair.getFirst().left().get().getType().id();
+      }
+
+      TaskLimit limit = type == null ? null : active.get(type);
+      if (limit == null) {
+         return !fillMinimums;
+      }
+
+      int count = typeCounts.getOrDefault(type, 0);
+      if (count >= limit.max()) {
+         return false;
+      }
+      return !fillMinimums || count < limit.min();
+   }
+
+   private Either<List<Task>, String> choseWeightedTasks(Random random, int taskAmount) {
       int weightLeft = this.totalWeight;
       int collectedTasks = 0;
       List<Task> theTasks = new ArrayList<>();
@@ -101,6 +245,10 @@ public class GameTaskGroup {
          }
       }
 
+      return this.expandGroups(random, theTasks, theGroups);
+   }
+
+   private Either<List<Task>, String> expandGroups(Random random, List<Task> theTasks, Map<GameTaskGroup, Integer> theGroups) {
       for (Entry<GameTaskGroup, Integer> entry : theGroups.entrySet()) {
          if (entry.getValue() > 0) {
             Either<List<Task>, String> result = entry.getKey().choseTasks(random, entry.getValue());

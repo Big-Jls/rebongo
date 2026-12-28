@@ -32,6 +32,7 @@ import io.github.noeppi_noeppi.mods.bongo.task.TaskTypeAdvancement;
 import io.github.noeppi_noeppi.mods.bongo.task.TaskTypeBiome;
 import io.github.noeppi_noeppi.mods.bongo.task.TaskTypeEffect;
 import io.github.noeppi_noeppi.mods.bongo.task.TaskTypeEmpty;
+import io.github.noeppi_noeppi.mods.bongo.task.TaskTypeEnchantment;
 import io.github.noeppi_noeppi.mods.bongo.task.TaskTypeEntity;
 import io.github.noeppi_noeppi.mods.bongo.task.TaskTypeItem;
 import io.github.noeppi_noeppi.mods.bongo.task.TaskTypeStat;
@@ -126,6 +127,7 @@ public final class BingoMod extends ModBase {
       TaskTypes.registerType(TaskTypeEntity.INSTANCE);
       TaskTypes.registerType(TaskTypeBiome.INSTANCE);
       TaskTypes.registerType(TaskTypeEffect.INSTANCE);
+      TaskTypes.registerType(TaskTypeEnchantment.INSTANCE);
       TaskTypes.registerType(TaskTypeStat.INSTANCE);
       TaskTypes.registerType(TaskTypeTag.INSTANCE);
       PlayerTeleporters.registerTeleporter(PlayerTeleporterDefault.INSTANCE);

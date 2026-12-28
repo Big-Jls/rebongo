@@ -62,6 +62,7 @@
   "bongo.tag.maps": "地图",
   "bongo.task.complete": "%s 完成了任务 %s",
   "bongo.task.entity.name": "杀死实体",
+  "bingo.task.enchantment.name": "附魔",
   "bongo.task.item.name": "物品",
   "bongo.task.potion.name": "状态效果",
   "bongo.task.stat.name": "统计数据",

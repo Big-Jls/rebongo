@@ -64,6 +64,7 @@
   "bongo.task.complete": "%s has completed task %s",
   "bongo.task.fail": "%s has failed task %s",
   "bongo.task.entity.name": "Kill Entity",
+  "bingo.task.enchantment.name": "Enchantment",
   "bongo.task.item.name": "Item",
   "bongo.task.potion.name": "Potion Effect",
   "bongo.task.stat.name": "Statistic",
