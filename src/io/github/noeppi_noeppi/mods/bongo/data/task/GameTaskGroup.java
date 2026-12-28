@@ -66,6 +66,22 @@ public class GameTaskGroup {
       return this.tasks;
    }
 
+   /**
+    * Flattens this group (including nested groups) into all weighted tasks it contains.
+    */
+   public java.util.stream.Stream<WeightedTask> allWeightedTasks() {
+      return this.tasks.stream().flatMap(provider -> {
+         Either<WeightedTask, WeightedGroup> either = provider.decompose();
+         if (either.left().isPresent()) {
+            return java.util.stream.Stream.of(either.left().get());
+         } else if (either.right().isPresent()) {
+            return either.right().get().group().allWeightedTasks();
+         } else {
+            return java.util.stream.Stream.empty();
+         }
+      });
+   }
+
    public Either<List<Task>, String> choseTasks(Random random, int taskAmount) {
       return this.choseTasks(random, taskAmount, Map.of());
    }

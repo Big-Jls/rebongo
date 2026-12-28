@@ -52,6 +52,10 @@ public class GameTasks {
          : this.rootGroup.choseTasks(new Random(), 25, this.limits);
    }
 
+   public java.util.stream.Stream<WeightedTask> allWeightedTasks() {
+      return this.rootGroup.allWeightedTasks();
+   }
+
    public void validateTasks(MinecraftServer server) {
       this.rootGroup.validateTasks(server);
    }

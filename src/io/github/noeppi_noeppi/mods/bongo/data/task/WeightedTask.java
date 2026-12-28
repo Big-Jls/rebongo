@@ -17,8 +17,9 @@ import java.util.stream.Stream;
 import io.github.noeppi_noeppi.mods.bongo.compat.codec.MoreCodecs;
 
 public record WeightedTask(Task task, int weight) implements WeightedTaskProvider {
+   // weight is mandatory: task set files without an explicit weight field fail to load.
    public static final Codec<WeightedTask> CODEC = MoreCodecs.extend(
-      Task.CODEC, Codec.INT.fieldOf("weight").orElse(1), task -> Pair.of(task.task(), task.weight()), WeightedTask::new
+      Task.CODEC, Codec.INT.fieldOf("weight"), task -> Pair.of(task.task(), task.weight()), WeightedTask::new
    );
 
    @Override

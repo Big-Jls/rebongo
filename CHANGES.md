@@ -141,6 +141,23 @@
   tag 0.02; normal: 2.03 / 1.41 / — / — / 1.80 / 19.75; easy: 1.45 / 1.26 / — / — / 1.48 /
   20.81. Verified end-to-end on the 26.4.1 dedicated server (`/bingo create` cards contain
   enchantment and effect tasks and satisfy the limits; `/bingo dump` lists `bongo.enchantment`).
+- **`/bingo dump` now writes `weight` for every task entry** (`{"type": "bongo.item",
+  "weight": 16, "value": {...}}`, key order type / weight / value). The weight is taken from
+  the currently loaded task sets: `bongo:hard` → `bongo:normal` → `bongo:easy` → all other
+  sets by id (`castbingo:*`); the first definition found wins, and elements not used by any
+  set (plus `bongo.empty`) get the default weight `10`. Verified on the 26.4.1 server: 2691
+  dumped entries — 1625 match the priority-ordered set weights (e.g. acacia_boat 16, apple 5,
+  nether_star 26, aqua_affinity 11, absorption 9, enchanted_book 9 from normal because it was
+  removed from hard, story/root 20 from castbingo:advancement_hard), 1066 fall back to 10.
+- **`weight` is mandatory in task set files.** `WeightedTask.CODEC` and `WeightedGroup.CODEC`
+  no longer default a missing `weight` to 1: a `bingo_tasks/*.json` entry without a `weight`
+  field fails to decode and the whole file is rejected (not loaded; logged as
+  `Failed to load data entry <id>: ... No key weight ...`). Verified with a temporary data
+  pack: a file with an unweighted task was rejected while a weighted one loaded fine.
+  `castbingo:advancement_normal.json` (the only shipped task set without weights) got explicit
+  `"weight": 1` on all 54 entries, keeping its previous effective weight. Added
+  `GameTasks#allWeightedTasks()` / `GameTaskGroup#allWeightedTasks()` (flattens nested groups)
+  for the dump weight lookup.
 
 ## 26.3-1.0.0-port.7 — 2026-12-21
 

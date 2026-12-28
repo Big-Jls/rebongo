@@ -21,8 +21,9 @@ import io.github.noeppi_noeppi.mods.bongo.compat.codec.MoreCodecs;
 public record WeightedGroup(GameTaskGroup group, List<Integer> weights) implements WeightedTaskProvider {
    private static final Codec<List<Integer>> WEIGHTS_CODEC = Codec.either(Codec.INT, Codec.INT.listOf())
       .xmap(either -> Util.join(either.mapLeft(List::of)), Either::right);
+   // weight is mandatory: task set files without an explicit weight field fail to load.
    public static final Codec<WeightedGroup> CODEC = MoreCodecs.extend(
-      GameTaskGroup.CODEC, WEIGHTS_CODEC.fieldOf("weight").orElse(List.of(1)), group -> Pair.of(group.group(), group.weights()), WeightedGroup::new
+      GameTaskGroup.CODEC, WEIGHTS_CODEC.fieldOf("weight"), group -> Pair.of(group.group(), group.weights()), WeightedGroup::new
    );
 
    @Override
