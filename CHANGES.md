@@ -1,11 +1,11 @@
 # Changelog
 
-## 26.4-1.0.0-port.1 — 2026-12-25
+## 26.4.1-1.0.0-port.1 — 2026-12-25
 
 ### Changed
 
 - **Upgraded to Minecraft 26.4.1 / NeoForge 26.4.1.3-beta.**
-- **LibX dependency removed.** LibX still has no 26.4 build, so the small LibX surface
+- **LibX dependency removed.** LibX still has no 26.4.1 build, so the small LibX surface
   Bongo used is now provided by a built-in compatibility layer under
   `src/io/github/noeppi_noeppi/mods/bongo/compat/` (adapted from LibX, Apache-2.0):
   - `ModBase` replaces `ModX`; `BingoMod$` builds its codecs lazily without
@@ -17,13 +17,13 @@
   - `compat.datapack.DataLoader` replaces `DataLoader.loadJson` (same multi-namespace folder
     scan and soft error logging for `bingo_tasks` / `bingo_settings`).
   - `compat.command.EnumArgument` replaces `EnumArgumentIgnoreCase` (port of the LibX
-    case-insensitive enum argument to 26.4 `SerializableArgument`).
+    case-insensitive enum argument to 26.4.1 `SerializableArgument`).
   - `CachedValue`, `LazyValue`, `ServerMessages`, `CommandUtil`, `ComponentUtil.subSequence`,
     `ClientTickHandler` replace the remaining helpers; `ItemBase` / `BlockBase` branches in
     `TaskTypeItem` and `RenderHelper.resetColor()` were dropped (ReBongo never used them).
   - `neoforge.mods.toml` no longer declares a `libx` dependency; `build.ps1` no longer takes
     `-LibXJar` and now defaults to `26.4.1` / `26.4.1.3-beta` with FancyModLoader 13.
-- **26.4 Minecraft / NeoForge API migration:**
+- **26.4.1 Minecraft / NeoForge API migration:**
   - Commands: `GameTasksArgument` and `GameSettingsArgument` are rewritten as
     `SerializableArgument.ContextFree` with `SerializableArgument.Type` (MapCodec + StreamCodec)
     registered in `Registries.COMMAND_ARGUMENT_TYPE`; `IntegerArgument` / `BooleanArgument`
@@ -39,7 +39,7 @@
   - `DataLoader` Gson builder uses `setLenient()` (older Gson API present on the compile
     classpath alongside Gson 2.15).
 - **Optional integrations updated:** JEI 32 (`IIngredientRenderer#getTooltip` now takes
-  `Item.TooltipContext` and `Player`), Curios 18 API jars for 26.4.
+  `Item.TooltipContext` and `Player`), Curios 18 API jars for 26.4.1.
 - Added `bongo.command.argument.enum.invalid` to `en_us.json` / `zh_cn.json` for the
   invalid enum value message of `/bingo join <team>`.
 - **Difficulty data (`bingo_tasks/hard.json`) is now a superset of easy and normal.**
@@ -60,7 +60,7 @@
   - All 521 tasks added from easy/normal in the superset step were lowered one tier
     (5 → 4, 6 → 5, 8 → 6, 10 → 8) and the 26 simple inherited entries were lowered again
     (6 → 5, 8 → 6).
-  - The 997 hard-native entries (original hard data plus the three 26.4 hard tasks, excluding
+  - The 997 hard-native entries (original hard data plus the three 26.4.1 hard tasks, excluding
     the 26 simple ones) gained +1 (e.g. `netherite_ingot` 19 → 20, `wither_skeleton_skull`
     30 → 31, `dappled_forest` 12 → 13, `what_goes_around_comes_around` 12 → 13,
     `nether/all_effects` 1 → 2).

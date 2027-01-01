@@ -1,5 +1,5 @@
 param(
-    [string]$Version = "26.4-1.0.0-port.1",
+    [string]$Version = "26.4.1-1.0.0-port.1",
     [string]$MinecraftDir = "D:\minecraft\.minecraft",
     [string]$NeoForgeVersion = "26.4.1",
     [string]$NeoForgeFullVersion = "26.4.1.3-beta",
@@ -19,7 +19,7 @@ if (-not $Jdk) {
 $javac = Join-Path $Jdk "bin\javac.exe"
 $jarTool = Join-Path $Jdk "bin\jar.exe"
 
-# 26.4 起 ReBongo 不再依赖 LibX（自研兼容层）。
+# 26.4.1 起 ReBongo 不再依赖 LibX（自研兼容层）。
 # 可选联动（Curios / JEI）只在编译期需要对应 API：优先用显式参数，
 # 其次在 libs\ 与当前版本客户端 mods 目录里按文件名自动查找。
 function Resolve-OptionalJar([string]$Explicit, [string]$Pattern, [string]$ParamName) {
@@ -45,7 +45,7 @@ $CuriosJar = Resolve-OptionalJar $CuriosJar '(?i)curios.*\.jar$' 'CuriosJar'
 $gameJar = Join-Path $MinecraftDir "versions\$NeoForgeVersion\$NeoForgeVersion.jar"
 if (-not (Test-Path $gameJar)) { throw "Minecraft/NeoForge version jar not found: $gameJar" }
 
-# Classpath: game jar + NeoForge universal + all Maven libraries (26.4 uses FancyModLoader 13)
+# Classpath: game jar + NeoForge universal + all Maven libraries (26.4.1 uses FancyModLoader 13)
 $cp = New-Object System.Collections.Generic.List[string]
 # Prefer the NeoForge-patched client jar so patched members are visible at compile time.
 $patched = Join-Path $MinecraftDir "libraries\net\neoforged\minecraft-client-patched\$NeoForgeFullVersion\minecraft-client-patched-$NeoForgeFullVersion.jar"
